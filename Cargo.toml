@@ -28,7 +28,7 @@ docling = { version = "~2.89", default-features = false, features = ["pdf"] }
 # docling.rs produced. It depends on docling-core alone, so the two share one
 # model version, and it is pure Rust. Duckling adds no conversion logic of its
 # own; DESIGN.md §4 says what the writer keeps and what it reports.
-waddle-core = { path = "../waddle/crates/waddle-core" }
+waddle-core = "0.7.0"
 # Same framework as slipcase-desktop and segler on purpose: one set of
 # platform lessons for three applications. Defaults carry accesskit, kept on.
 eframe = "0.36"
