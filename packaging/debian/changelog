@@ -1,3 +1,11 @@
+duckling (0.7.0) unstable; urgency=medium
+
+  * Convert to Typst, with the pictures in a folder beside the .typ
+  * Name a page left out of a scan package, and why, under the converted file
+  * Keep each page image beside the text from its page in a DocLang archive
+
+ -- David M. Anderson <david.anderson@excelano.com>  Tue, 01 Dec 2026 16:09:52 -0600
+
 duckling (0.6.1) unstable; urgency=medium
 
   * Ship third-party notices in every package
