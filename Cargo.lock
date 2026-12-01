@@ -1283,9 +1283,9 @@ dependencies = [
 
 [[package]]
 name = "docling"
-version = "2.85.0"
+version = "2.89.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "683be07262d5d4705b8839b14357c1c5f05e81fcf5e47216fa6e4544aefff039"
+checksum = "85347a41ee67ba185aa578752e2e24392555bb9551c8f57c1081f669f30e1287"
 dependencies = [
  "aes",
  "base64 0.22.1",
@@ -1316,14 +1316,15 @@ dependencies = [
  "sha2 0.11.1",
  "snap",
  "unicode-normalization",
+ "web_atoms",
  "zip",
 ]
 
 [[package]]
 name = "docling-asr"
-version = "2.85.0"
+version = "2.89.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "95283b4ed8c98b29bd29a4b0caf3690c0d43570033746ee984f255a79803c62b"
+checksum = "9f39e1799b3cb70b693e7a268ad5830fad19d1c8b0f5dacb941a28f05fc1c321"
 dependencies = [
  "docling-core",
  "docling-onnx",
@@ -1334,9 +1335,9 @@ dependencies = [
 
 [[package]]
 name = "docling-core"
-version = "2.85.0"
+version = "2.89.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "675708376dca65e4c1907372dc5d83741118898170f6752f06c39af4aee6a578"
+checksum = "bf05a22bfe1227354161ebe68e9056420812a1355b1a38849253f38f9f32b3fb"
 dependencies = [
  "libc",
  "png 0.18.1",
@@ -1348,9 +1349,9 @@ dependencies = [
 
 [[package]]
 name = "docling-onnx"
-version = "2.85.0"
+version = "2.89.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f27add24bd0573d7456e3c7099141d00d52d441b3a5d867435633e510ccdb2d"
+checksum = "889f642bfff26e56dd36c2539e7f697de0a7914827199b066808cfd56904f5b1"
 dependencies = [
  "docling-core",
  "libloading 0.8.9",
@@ -1359,9 +1360,9 @@ dependencies = [
 
 [[package]]
 name = "docling-pdf"
-version = "2.85.0"
+version = "2.89.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "315f69725bc272e6097ff0f8da57cdd1a1fb5f822aa140dbee4c6760ec4cda03"
+checksum = "98b1d0bdbe807e241c8179e1d54f06868635263f8b2c16334977cc1be78e463c"
 dependencies = [
  "docling-core",
  "docling-onnx",
@@ -5433,8 +5434,6 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "waddle-core"
 version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa80fe7a7076b1ccb65fc60e6c16faaa438fb0488f3ed8aced76f492f8500efa"
 dependencies = [
  "docling-core",
  "resvg",
