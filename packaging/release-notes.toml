@@ -10,18 +10,22 @@
 # Nothing else reads this. The GitHub release, the Debian changelog and the
 # AppStream entry take commit subjects.
 
-version = "0.6.1"
+version = "0.7.0"
 
 [locales."de-de"]
 whats-new = """
-Dokumente liest jetzt docling.rs 2.85, das PDFs genauer liest: Text in Symbol-, ZapfDingbats- und TeX-Mathematikschriften kommt als die Zeichen heraus, die auf der Seite stehen, eine Tabelle, deren Zellen keine Textebene haben, bleibt mit ihrer Beschriftung erhalten, und Kontrollkästchen werden von umrahmten Buchstaben und Ziffern unterschieden.
+Duckling konvertiert jetzt auch nach Typst: das Dokument als Typst-Markup, die Bilder in einem Ordner neben der .typ-Datei.
 
-Die Pakete enthalten jetzt die Lizenzen des fremden Codes und der Daten, aus denen Duckling gebaut ist.
+Dokumente liest jetzt docling.rs 2.89. Links in DocLang-Dateien kommen im konvertierten Dokument an, und ein Absatz, der über einen Seitenwechsel läuft, kommt in einem Stück heraus.
+
+Kann eine Seite eines gescannten Buchpakets nicht gelesen werden, nennt das Ergebnis jetzt die Seite und den Grund. Ein DocLang-Archiv hält jedes Seitenbild neben dem Text seiner eigenen Seite, auch wenn ein PDF eine leere Seite hat. Eine ODT-, DOCX- oder ODP-Datei endet nicht mehr auf einer leeren Seite oder Folie, und ODP, ODS und XLSX führen Seitengrößen nicht mehr als Inhalt auf, der nicht übernommen werden konnte.
 """
 
 [locales."en-us"]
 whats-new = """
-Documents are now read by docling.rs 2.85, which reads PDFs more faithfully: text in Symbol, ZapfDingbats and TeX math fonts comes out as the characters on the page, a table whose cells have no text layer is kept with its caption, and checkboxes are told apart from boxed letters and digits.
+Duckling now converts to Typst: the document as Typst markup, with its pictures in a folder beside the .typ file.
 
-The packages now include the licenses of the third-party code and data Duckling is built from.
+Documents are now read by docling.rs 2.89. Links in DocLang files now reach the converted document, and a paragraph that runs across a page break comes out in one piece.
+
+When a page of a scanned book package cannot be read, the result now names the page and the reason. A DocLang archive keeps each page image beside the text from its own page, also when a PDF has a blank page. An ODT, DOCX or ODP no longer ends on an empty page or slide, and ODP, ODS and XLSX no longer list page sizes as content they could not carry.
 """
