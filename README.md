@@ -1,7 +1,7 @@
 # Duckling
 
-Duckling converts documents into DocLang, Markdown, JSON, LaTeX, ODT, ODS, ODP,
-DOCX or XLSX, on your own machine, with nothing sent anywhere. Drop in Word,
+Duckling converts documents into DocLang, Markdown, JSON, LaTeX, Typst, ODT, ODS,
+ODP, DOCX or XLSX, on your own machine, with nothing sent anywhere. Drop in Word,
 PowerPoint, Excel, PDF, HTML, EPUB, RTF, OpenDocument, Apple iWork, email,
 Visio and some forty other formats, choose what to convert to and where to
 put it, and press Convert. Scanned PDFs and images are read by layout and OCR

@@ -322,6 +322,43 @@ fn a_skipped_page_is_named_in_the_notes() {
     std::fs::remove_dir_all(&out).unwrap();
 }
 
+/// Typst's pictures go in a folder named for the `.typ`, and a second
+/// conversion into the same folder takes a new name for both rather than
+/// overwriting the first one's numbered pictures.
+#[test]
+fn typst_writes_its_pictures_in_a_folder_of_its_own() {
+    let Some(corpus) = corpus() else {
+        eprintln!("skipped: no docling.rs corpus");
+        return;
+    };
+    let out = fresh_dir("typst-pictures");
+    let source = corpus.join("docx/sources/word_sample.docx");
+    let first = convert(&source, OutputFormat::Typst, &out).unwrap();
+    let second = convert(&source, OutputFormat::Typst, &out).unwrap();
+    assert_eq!(first.output, out.join("word_sample.typ"));
+    assert_eq!(second.output, out.join("word_sample (1).typ"));
+    for (outcome, folder) in [
+        (&first, "word_sample_artifacts"),
+        (&second, "word_sample (1)_artifacts"),
+    ] {
+        let typ = std::fs::read_to_string(&outcome.output).unwrap();
+        let named: Vec<&str> = typ
+            .split("image(\"")
+            .skip(1)
+            .filter_map(|rest| rest.split('"').next())
+            .collect();
+        assert!(
+            !named.is_empty(),
+            "word_sample.docx carries pictures:\n{typ}"
+        );
+        for name in named {
+            assert!(name.starts_with(&format!("{folder}/")), "{name}");
+            assert!(out.join(name).is_file(), "{name} named but not written");
+        }
+    }
+    std::fs::remove_dir_all(&out).unwrap();
+}
+
 #[test]
 fn docx_with_pictures_writes_assets_beside_bare_doclang() {
     let Some(corpus) = corpus() else {

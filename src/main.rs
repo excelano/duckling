@@ -118,6 +118,7 @@ fn format_label(format: OutputFormat) -> &'static str {
         OutputFormat::Json => t("JSON"),
         OutputFormat::DoclangArchive => t("DocLang archive"),
         OutputFormat::Latex => t("LaTeX"),
+        OutputFormat::Typst => t("Typst"),
         OutputFormat::Odt => t("ODT"),
         OutputFormat::Ods => t("ODS"),
         OutputFormat::Odp => t("ODP"),

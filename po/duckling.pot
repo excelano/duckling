@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: duckling\n"
 "Report-Msgid-Bugs-To: https://github.com/excelano/duckling/issues\n"
-"POT-Creation-Date: 2026-10-22 21:09-0500\n"
+"POT-Creation-Date: 2026-12-01 14:32-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,64 +17,68 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/main.rs:101
+#: src/main.rs:116
 msgid "DocLang"
 msgstr ""
 
-#: src/main.rs:102
+#: src/main.rs:117
 msgid "Markdown"
 msgstr ""
 
-#: src/main.rs:103
+#: src/main.rs:118
 msgid "JSON"
 msgstr ""
 
-#: src/main.rs:104
+#: src/main.rs:119
 msgid "DocLang archive"
 msgstr ""
 
-#: src/main.rs:105
+#: src/main.rs:120
 msgid "LaTeX"
 msgstr ""
 
-#: src/main.rs:106
-msgid "ODT"
-msgstr ""
-
-#: src/main.rs:107 src/main.rs:121
-msgid "ODS"
-msgstr ""
-
-#: src/main.rs:108
-msgid "ODP"
-msgstr ""
-
-#: src/main.rs:109
-msgid "DOCX"
-msgstr ""
-
-#: src/main.rs:110 src/main.rs:120
-msgid "XLSX"
+#: src/main.rs:121
+msgid "Typst"
 msgstr ""
 
 #: src/main.rs:122
+msgid "ODT"
+msgstr ""
+
+#: src/main.rs:123 src/main.rs:137
+msgid "ODS"
+msgstr ""
+
+#: src/main.rs:124
+msgid "ODP"
+msgstr ""
+
+#: src/main.rs:125
+msgid "DOCX"
+msgstr ""
+
+#: src/main.rs:126 src/main.rs:136
+msgid "XLSX"
+msgstr ""
+
+#: src/main.rs:138
 msgid "PPTX"
 msgstr ""
 
-#: src/main.rs:164
+#: src/main.rs:181
 msgid ""
 "No models found beside the application; PDFs and images will not convert"
 msgstr ""
 
-#: src/main.rs:175
+#: src/main.rs:192
 msgid "Built without ONNX Runtime: PDFs and images will not convert"
 msgstr ""
 
-#: src/main.rs:199
+#: src/main.rs:216
 msgid "Duckling could not start"
 msgstr ""
 
-#: src/main.rs:201
+#: src/main.rs:218
 msgid ""
 "The window could not be opened.\n"
 "\n"
@@ -85,162 +89,162 @@ msgid ""
 "to."
 msgstr ""
 
-#: src/main.rs:265
+#: src/main.rs:282
 msgid ""
 "{format} is offered only when every file is {input}; the format is back to "
 "{default}"
 msgstr ""
 
-#: src/main.rs:293
+#: src/main.rs:310
 msgid "Nothing to add"
 msgstr ""
 
-#: src/main.rs:294
+#: src/main.rs:311
 msgid "Added {n}"
 msgstr ""
 
-#: src/main.rs:310
+#: src/main.rs:327
 msgid "Added {n}; skipped {k} docling.rs does not read"
 msgstr ""
 
-#: src/main.rs:315
+#: src/main.rs:332
 msgid "Added {n}; skipped {k} docling.rs does not read ({extensions})"
 msgstr ""
 
-#: src/main.rs:383
+#: src/main.rs:400
 msgid "Converting {count} to {format}"
 msgstr ""
 
-#: src/main.rs:387
+#: src/main.rs:404
 msgid "{n} left queued until their folder is allowed, or choose Into a folder"
 msgstr ""
 
-#: src/main.rs:391
+#: src/main.rs:408
 msgid ""
 "Converting {count} to {format}; {n} left queued until their folder is "
 "allowed, or choose Into a folder"
 msgstr ""
 
-#: src/main.rs:431
+#: src/main.rs:448
 msgid ""
 "Allow Duckling to write beside the files in {folder}: choose that folder"
 msgstr ""
 
-#: src/main.rs:465 src/main.rs:657
+#: src/main.rs:482 src/main.rs:674
 msgid "Wrote {file}"
 msgstr ""
 
-#: src/main.rs:473
+#: src/main.rs:490
 msgid "{file}: {reason}"
 msgstr ""
 
-#: src/main.rs:514
+#: src/main.rs:531
 msgid "Add files…"
 msgstr ""
 
-#: src/main.rs:517
+#: src/main.rs:534
 msgid "Add folder…"
 msgstr ""
 
-#: src/main.rs:521
+#: src/main.rs:538
 msgid "Convert to"
 msgstr ""
 
-#: src/main.rs:537
+#: src/main.rs:554
 msgid ""
 "Seconds rather than minutes on a PDF that already has text in it, with no "
 "headings and no tables. A scan still goes through the models."
 msgstr ""
 
-#: src/main.rs:538
+#: src/main.rs:555
 msgid "Text layer when present"
 msgstr ""
 
-#: src/main.rs:542
+#: src/main.rs:559
 msgid "Beside each file"
 msgstr ""
 
-#: src/main.rs:545
+#: src/main.rs:562
 msgid "Into a folder"
 msgstr ""
 
-#: src/main.rs:555
+#: src/main.rs:572
 msgid "Choose another folder"
 msgstr ""
 
-#: src/main.rs:567
+#: src/main.rs:584
 msgid "Convert"
 msgstr ""
 
-#: src/main.rs:576
+#: src/main.rs:593
 msgid "Clear finished"
 msgstr ""
 
-#: src/main.rs:595
+#: src/main.rs:612
 msgid "Use Add files to queue documents."
 msgstr ""
 
-#: src/main.rs:610
+#: src/main.rs:627
 msgid "File"
 msgstr ""
 
-#: src/main.rs:611
+#: src/main.rs:628
 msgid "Read as"
 msgstr ""
 
-#: src/main.rs:612
+#: src/main.rs:629
 msgid "Status"
 msgstr ""
 
-#: src/main.rs:627
+#: src/main.rs:644
 msgid "Queued"
 msgstr ""
 
-#: src/main.rs:638
+#: src/main.rs:655
 msgid "{done} of {total} pages"
 msgstr ""
 
-#: src/main.rs:663
+#: src/main.rs:680
 msgid "Failed"
 msgstr ""
 
-#: src/main.rs:691
+#: src/main.rs:708
 msgid "Select a file to see its result."
 msgstr ""
 
-#: src/main.rs:704
+#: src/main.rs:721
 msgid "Queued. Press Convert."
 msgstr ""
 
-#: src/main.rs:709
+#: src/main.rs:726
 msgid "Converting…"
 msgstr ""
 
-#: src/main.rs:726
+#: src/main.rs:743
 msgid "Open"
 msgstr ""
 
-#: src/main.rs:729
+#: src/main.rs:746
 msgid "Could not open: {reason}"
 msgstr ""
 
-#: src/main.rs:732
+#: src/main.rs:749
 msgid "Show in folder"
 msgstr ""
 
-#: src/main.rs:735
+#: src/main.rs:752
 msgid "Could not show: {reason}"
 msgstr ""
 
-#: src/main.rs:740
+#: src/main.rs:757
 msgid "Converted with parts skipped"
 msgstr ""
 
-#: src/main.rs:750
+#: src/main.rs:767
 msgid "Preview shows the beginning; the file has the rest."
 msgstr ""
 
-#: src/main.rs:794
+#: src/main.rs:811
 msgid ""
 "{queued} queued · {converting} converting · {done} done · {failed} failed"
 msgstr ""

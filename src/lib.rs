@@ -117,6 +117,8 @@ pub enum OutputFormat {
     /// else goes in it today; DESIGN.md §9 says what could.
     DoclangArchive,
     Latex,
+    /// Typst body markup, its pictures in a folder beside it named for it.
+    Typst,
     /// OpenDocument Text, written by waddle from the document docling.rs read.
     Odt,
     /// OpenDocument Spreadsheet, one sheet per table. Offered for a queue of
@@ -136,12 +138,13 @@ impl OutputFormat {
     /// Every format, in the order the picker shows them: the ODF family
     /// together, then the OOXML pair, so a sibling conversion appears beside
     /// its own ecosystem rather than at the end.
-    pub const ALL: [OutputFormat; 10] = [
+    pub const ALL: [OutputFormat; 11] = [
         OutputFormat::Doclang,
         OutputFormat::Markdown,
         OutputFormat::Json,
         OutputFormat::DoclangArchive,
         OutputFormat::Latex,
+        OutputFormat::Typst,
         OutputFormat::Odt,
         OutputFormat::Ods,
         OutputFormat::Odp,
@@ -156,6 +159,7 @@ impl OutputFormat {
             OutputFormat::Json => "JSON",
             OutputFormat::DoclangArchive => "DocLang archive",
             OutputFormat::Latex => "LaTeX",
+            OutputFormat::Typst => "Typst",
             OutputFormat::Odt => "ODT",
             OutputFormat::Ods => "ODS",
             OutputFormat::Odp => "ODP",
@@ -171,6 +175,7 @@ impl OutputFormat {
             OutputFormat::Json => "json",
             OutputFormat::DoclangArchive => "dclx",
             OutputFormat::Latex => "tex",
+            OutputFormat::Typst => "typ",
             OutputFormat::Odt => "odt",
             OutputFormat::Ods => "ods",
             OutputFormat::Odp => "odp",
@@ -193,7 +198,8 @@ impl OutputFormat {
             OutputFormat::Doclang
             | OutputFormat::Markdown
             | OutputFormat::Json
-            | OutputFormat::Latex => None,
+            | OutputFormat::Latex
+            | OutputFormat::Typst => None,
         }
     }
 
@@ -210,6 +216,7 @@ impl OutputFormat {
             | OutputFormat::Json
             | OutputFormat::DoclangArchive
             | OutputFormat::Latex
+            | OutputFormat::Typst
             | OutputFormat::Odt
             | OutputFormat::Docx => None,
             OutputFormat::Ods => Some(InputFormat::Xlsx),
@@ -265,7 +272,29 @@ impl Destination {
 /// itself may carry the output extension (Markdown to Markdown), and a
 /// `report.md` that already sits beside `report.pdf` is somebody's work.
 pub fn available_path(path: &Path) -> PathBuf {
-    if !path.exists() {
+    available_path_where(path, |p| !p.exists())
+}
+
+/// [`available_path`] for an output that also takes the folder
+/// [`typst_pictures`] names: the first name whose file and folder are both
+/// free, because the exporter numbers its pictures from one in every
+/// document and a folder already there holds somebody else's.
+pub fn available_typst_path(path: &Path) -> PathBuf {
+    available_path_where(path, |p| !p.exists() && !typst_pictures(p).exists())
+}
+
+/// The folder a Typst output's pictures go in: `report_artifacts` beside
+/// `report.typ`, docling's own name for it.
+pub fn typst_pictures(path: &Path) -> PathBuf {
+    let stem = path
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    path.with_file_name(format!("{stem}_artifacts"))
+}
+
+fn available_path_where(path: &Path, free: impl Fn(&Path) -> bool) -> PathBuf {
+    if free(path) {
         return path.to_path_buf();
     }
     let stem = path
@@ -278,7 +307,7 @@ pub fn available_path(path: &Path) -> PathBuf {
         .unwrap_or_default();
     (1..)
         .map(|n| path.with_file_name(format!("{stem} ({n}){ext}")))
-        .find(|p| !p.exists())
+        .find(|p| free(p))
         .expect("an unbounded range always yields")
 }
 
@@ -534,6 +563,11 @@ impl Engine {
 
         // What the reader read around, a skipped page among it, in its own words.
         let mut notes = problems;
+        let wanted = request.destination.target(&request.source, request.format);
+        let target = match request.format {
+            OutputFormat::Typst => available_typst_path(&wanted),
+            _ => available_path(&wanted),
+        };
         let rendered = match request.format {
             OutputFormat::Doclang | OutputFormat::DoclangArchive => {
                 let (xml, assets) = doclang::export(&document);
@@ -605,12 +639,25 @@ impl Engine {
                     beside: Vec::new(),
                 }
             }
+            OutputFormat::Typst => {
+                let pictures = typst_pictures(&target);
+                let options = docling::typst::TypstExportOptions {
+                    image_mode: docling::ImageMode::Referenced,
+                    artifacts_dir: pictures
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default(),
+                };
+                let (text, files) = document.export_to_typst_with(&options);
+                Rendered {
+                    bytes: text.clone().into_bytes(),
+                    preview: text,
+                    beside: files,
+                }
+            }
             other => render(&document, other),
         };
-        let target = available_path(&request.destination.target(&request.source, request.format));
         // Assets first, so that a document that names them never exists
-        // without them. Content-addressed names, so an existing file of the
-        // same name holds the same bytes and overwriting it changes nothing.
         if let Some(dir) = target.parent() {
             for (name, bytes) in &rendered.beside {
                 let path = dir.join(name);
@@ -718,12 +765,13 @@ fn render(document: &DoclingDocument, format: OutputFormat) -> Rendered {
         OutputFormat::Latex => document.export_to_latex(),
         OutputFormat::Doclang
         | OutputFormat::DoclangArchive
+        | OutputFormat::Typst
         | OutputFormat::Odt
         | OutputFormat::Ods
         | OutputFormat::Odp
         | OutputFormat::Docx
         | OutputFormat::Xlsx => {
-            unreachable!("DocLang and the office packages are rendered in Engine::convert")
+            unreachable!("DocLang, Typst and the office packages are rendered in Engine::convert")
         }
     };
     Rendered {
@@ -839,7 +887,7 @@ mod tests {
     }
 
     #[test]
-    fn a_queue_offers_the_seven_plus_its_own_sibling() {
+    fn a_queue_offers_the_eight_plus_its_own_sibling() {
         let offered = |jobs: &[Job]| -> Vec<OutputFormat> {
             let queue = common_input(jobs);
             OutputFormat::ALL
@@ -847,7 +895,7 @@ mod tests {
                 .filter(|f| f.offered_for(queue))
                 .collect()
         };
-        assert_eq!(offered(&[]).len(), 7, "an empty queue offers the seven");
+        assert_eq!(offered(&[]).len(), 8, "an empty queue offers the eight");
         let xlsx = [job(1, InputFormat::Xlsx, JobState::Queued)];
         assert!(offered(&xlsx).contains(&OutputFormat::Ods));
         assert!(!offered(&xlsx).contains(&OutputFormat::Xlsx));
@@ -860,14 +908,14 @@ mod tests {
             job(1, InputFormat::Xlsx, JobState::Queued),
             job(2, InputFormat::Pdf, JobState::Queued),
         ];
-        assert_eq!(offered(&mixed).len(), 7);
+        assert_eq!(offered(&mixed).len(), 8);
     }
 
     #[test]
     fn every_format_is_in_all_and_owns_its_extension() {
         // `App::format_of` maps a finished file back by extension, so a
         // collision would give a row the wrong preview note.
-        assert_eq!(OutputFormat::ALL.len(), 10);
+        assert_eq!(OutputFormat::ALL.len(), 11);
         for (i, a) in OutputFormat::ALL.iter().enumerate() {
             for b in &OutputFormat::ALL[i + 1..] {
                 assert_ne!(a.extension(), b.extension(), "{a:?} and {b:?} collide");

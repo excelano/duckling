@@ -144,11 +144,11 @@ as the document rendered to Markdown, since a person cannot read a zip. The
 **status line** counts the queue by state and carries the last thing that
 happened.
 
-**Ten outputs, and DocLang is the default.** The library writes the bare
+**Eleven outputs, and DocLang is the default.** The library writes the bare
 markup, the archive is that markup plus two fixed OPC parts, and Segler opens
 both, so bare DocLang, `.dclg`, is the first entry and the default: it is the
 format the two applications share, and the smaller and more readable of the
-two spellings. Three of the ten are offered only for the input they are a
+two spellings. Three of the eleven are offered only for the input they are a
 sibling of: ODS when every file in the queue is XLSX, XLSX when every file is
 ODS, ODP when every file is PPTX, because the three write one sheet per table
 or one slide per level-1 heading and a book converted to XLSX is an empty
@@ -157,7 +157,11 @@ sheet. The rule is `common_input` and `OutputFormat::offered_for` in
 so the tests can ask for pairings the window would not offer; when the queue
 stops warranting the selected format the picker falls back to the default and
 the status line says why, checked once a frame before anything is drawn. The
-slide leg is one-way: waddle writes ODP and no PPTX.
+slide leg is one-way: waddle writes ODP and no PPTX. Typst is docling.rs's
+body markup with its pictures as files in `report_artifacts` beside
+`report.typ`, docling's own name for the folder; the exporter numbers them
+from one in every document, so the name is chosen with the folder and a
+second conversion takes `report (1).typ` and `report (1)_artifacts` together.
 
 **The archive carries page images and the pictures, and bare DocLang gets its
 pictures beside it.** The specification's archive is `document.xml` plus
