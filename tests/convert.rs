@@ -296,6 +296,32 @@ fn pdf_to_archive_carries_one_page_image_per_page() {
     std::fs::remove_dir_all(&out).unwrap();
 }
 
+/// A scan package whose second page image does not decode converts its
+/// first page, and the result says which page was left out and why.
+#[test]
+fn a_skipped_page_is_named_in_the_notes() {
+    if !pipeline_available() {
+        return;
+    }
+    let out = fresh_dir("mets-skipped");
+    let outcome = convert(
+        &Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/skipped-page.tar.gz"),
+        OutputFormat::Markdown,
+        &out,
+    )
+    .unwrap();
+    assert_eq!(outcome.status, docling::ConversionStatus::PartialSuccess);
+    assert!(
+        outcome
+            .notes
+            .iter()
+            .any(|n| n.starts_with("Page 2 failed to parse: image 00000002 cannot be read")),
+        "{:?}",
+        outcome.notes
+    );
+    std::fs::remove_dir_all(&out).unwrap();
+}
+
 #[test]
 fn docx_with_pictures_writes_assets_beside_bare_doclang() {
     let Some(corpus) = corpus() else {

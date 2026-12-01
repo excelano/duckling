@@ -518,7 +518,7 @@ impl Engine {
                 progress,
             )
         }));
-        let (document, status) = match converted {
+        let (document, status, problems) = match converted {
             Ok(Ok(pair)) => pair,
             Ok(Err(e)) => return Err(e),
             Err(panic) => {
@@ -532,7 +532,8 @@ impl Engine {
             }
         };
 
-        let mut notes = Vec::new();
+        // What the reader read around, a skipped page among it, in its own words.
+        let mut notes = problems;
         let rendered = match request.format {
             OutputFormat::Doclang | OutputFormat::DoclangArchive => {
                 let (xml, assets) = doclang::export(&document);
@@ -656,7 +657,7 @@ impl Engine {
         name: &str,
         prefer_text_layer: bool,
         progress: impl Fn(usize, usize) + Send + Sync + 'static,
-    ) -> Result<(DoclingDocument, ConversionStatus), String> {
+    ) -> Result<(DoclingDocument, ConversionStatus, Vec<String>), String> {
         match format {
             InputFormat::Pdf => {
                 let pipeline = self.pipeline()?;
@@ -667,13 +668,13 @@ impl Engine {
                 let result = pipeline.convert(bytes, None, name);
                 pipeline.set_progress(None);
                 result
-                    .map(|doc| (doc, ConversionStatus::Success))
+                    .map(|doc| (doc, ConversionStatus::Success, Vec::new()))
                     .map_err(|e| e.to_string())
             }
             InputFormat::Image => self
                 .pipeline()?
                 .convert_image(bytes, name)
-                .map(|doc| (doc, ConversionStatus::Success))
+                .map(|doc| (doc, ConversionStatus::Success, Vec::new()))
                 .map_err(|e| e.to_string()),
             _ => {
                 let mut source = SourceDocument::from_bytes(name, format, bytes.to_vec());
@@ -681,7 +682,10 @@ impl Engine {
                 let converter = self.converter.get_or_insert_with(DocumentConverter::new);
                 converter
                     .convert(source)
-                    .map(|r| (r.document, r.status))
+                    .map(|r| {
+                        let problems = r.errors.iter().map(|e| e.error_message.clone()).collect();
+                        (r.document, r.status, problems)
+                    })
                     .map_err(|e| e.to_string())
             }
         }

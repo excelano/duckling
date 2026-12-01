@@ -207,7 +207,9 @@ markup's, the archive carries no page images and the result says so, because
 an image beside the wrong text is worse than none. Otherwise Duckling passes
 the markup through as the engine writes it; a converter that rewrote the
 engine's output would be hiding what upstream needs to hear. A conversion
-docling.rs reports as partial says so beside the buttons.
+docling.rs reports as partial says so beside the buttons, and what it read
+around, a scan package's page that would not decode among it, is a note on
+the result in docling.rs's words.
 
 **Conversion happens on one worker thread**, which owns the converter and a
 warm PDF pipeline, so the models load once per session. The window and the
