@@ -1,39 +1,58 @@
-//! What docling.rs leaves to the caller when the output is DocLang: the page
-//! breaks a PDF's markup needs, the picture assets the markup names, and the
-//! archive that carries both with the page images.
+//! What docling.rs leaves to the caller when the output is DocLang: the
+//! picture assets the markup names, and the archive that carries them with the
+//! page images.
 //!
 //! The DocLang specification's archive is `document.xml` plus optional
-//! `pages/N.png` and `assets/`. docling.rs's own archive writer emits the
-//! markup alone, and its markup for a PDF carries no `<page_break/>` where
-//! the reference Python export carries one per page boundary. DESIGN.md §4.
+//! `pages/N.png` and `assets/`, page N being the markup's Nth segment between
+//! `<page_break/>`s. docling.rs's own archive writer emits the markup alone.
+//! DESIGN.md §4.
 //!
 //! Author: David M. Anderson
 //! Built with AI assistance (Claude, Anthropic)
 
 use docling::{DoclingDocument, Node};
 
-/// Put a `<page_break/>` before every page after the first, when the
-/// converter has marked the pages and written no breaks. A PDF or image
-/// conversion marks each page with a `PageInfo` node; the spreadsheet, slide
-/// and RTF backends write breaks themselves and are left alone. Without
-/// this, a review tool splitting on breaks sees one page, and an archive
-/// may carry one page image.
-pub fn insert_page_breaks(document: &mut DoclingDocument) {
-    if document.nodes.iter().any(|n| matches!(n, Node::PageBreak)) {
-        return;
-    }
-    let mut seen_page = false;
-    let mut nodes = Vec::with_capacity(document.nodes.len() + 8);
-    for node in document.nodes.drain(..) {
-        if matches!(node, Node::PageInfo { .. }) {
-            if seen_page {
-                nodes.push(Node::PageBreak);
+/// The source page, 1-based in `PageInfo` order, of each segment the
+/// exporter writes. docling-core starts a segment at the first element on a
+/// page later than the last page written, so a page with nothing on it has
+/// none, and a paragraph threaded onto a later page starts that page's
+/// segment where its fragment does.
+pub fn segment_pages(document: &DoclingDocument) -> Vec<usize> {
+    let mut page = 0;
+    let mut written: Option<usize> = None;
+    let mut segments = Vec::new();
+    for node in &document.nodes {
+        let on = match node {
+            Node::PageInfo { .. } => {
+                page += 1;
+                continue;
             }
-            seen_page = true;
+            Node::ProvContinuation {
+                page_skip, exact, ..
+            } => exact.map_or(page + page_skip, |p| p.page_no),
+            _ => page,
+        };
+        if written.is_none_or(|w| on > w) {
+            segments.push(on.max(1));
+            written = Some(on);
         }
-        nodes.push(node);
     }
-    document.nodes = nodes;
+    segments
+}
+
+/// The source's page images in the markup's segment order, one per segment.
+/// `None` when the segments the document implies are not the ones the
+/// markup has, or name a page the source did not render: an image beside
+/// the wrong text is worse than none.
+pub fn segment_images(document: &DoclingDocument, xml: &str, mut pages: Pages) -> Option<Pages> {
+    let segments = segment_pages(document);
+    if segments.len() != page_count(xml) {
+        return None;
+    }
+    segments
+        .iter()
+        .map(|&p| pages.get_mut(p - 1).map(std::mem::take))
+        .collect()
 }
 
 /// How many pages the markup declares: the breaks plus one. The archive may
@@ -122,42 +141,50 @@ mod tests {
         }
     }
 
-    #[test]
-    fn breaks_go_between_pages_and_only_when_absent() {
+    fn pages_doc(nodes: Vec<Node>) -> DoclingDocument {
         let mut doc = DoclingDocument::new("t");
-        doc.nodes = vec![
-            page(1),
-            Node::Paragraph { text: "a".into() },
-            page(2),
-            Node::Paragraph { text: "b".into() },
-            page(3),
-        ];
-        insert_page_breaks(&mut doc);
-        let breaks = doc
-            .nodes
-            .iter()
-            .filter(|n| matches!(n, Node::PageBreak))
-            .count();
-        assert_eq!(breaks, 2);
-        assert!(matches!(doc.nodes[2], Node::PageBreak));
-        insert_page_breaks(&mut doc);
-        assert_eq!(
-            doc.nodes
-                .iter()
-                .filter(|n| matches!(n, Node::PageBreak))
-                .count(),
-            2
-        );
-        assert_eq!(page_count(&doc.export_to_doclang()), 3);
+        doc.nodes = nodes;
+        doc
+    }
+
+    fn text(t: &str) -> Node {
+        Node::Paragraph { text: t.into() }
     }
 
     #[test]
-    fn a_document_without_pages_gets_no_breaks() {
-        let mut doc = DoclingDocument::new("t");
-        doc.nodes = vec![Node::Paragraph { text: "a".into() }];
-        insert_page_breaks(&mut doc);
-        assert_eq!(doc.nodes.len(), 1);
-        assert_eq!(page_count(&doc.export_to_doclang()), 1);
+    fn segments_follow_the_exporters_page_breaks() {
+        let docs = [
+            pages_doc(vec![page(1), text("a"), page(2), text("b"), page(3)]),
+            pages_doc(vec![page(1), text("a"), page(2), page(3), text("c")]),
+            pages_doc(vec![text("a")]),
+        ];
+        let expected: [&[usize]; 3] = [&[1, 2], &[1, 3], &[1]];
+        for (doc, want) in docs.iter().zip(expected) {
+            assert_eq!(segment_pages(doc), want);
+            assert_eq!(page_count(&doc.export_to_doclang()), want.len());
+        }
+    }
+
+    #[test]
+    fn a_page_with_nothing_on_it_gets_no_image() {
+        let doc = pages_doc(vec![page(1), text("a"), page(2), page(3), text("c")]);
+        let xml = doc.export_to_doclang();
+        let pages = vec![b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
+        assert_eq!(
+            segment_images(&doc, &xml, pages),
+            Some(vec![b"one".to_vec(), b"three".to_vec()])
+        );
+    }
+
+    #[test]
+    fn images_that_cannot_be_matched_are_left_out() {
+        let doc = pages_doc(vec![page(1), text("a"), page(2), text("b")]);
+        let xml = doc.export_to_doclang();
+        assert_eq!(segment_images(&doc, &xml, vec![b"one".to_vec()]), None);
+        assert_eq!(
+            segment_images(&doc, "<doclang/>", vec![Vec::new(); 2]),
+            None
+        );
     }
 
     #[test]

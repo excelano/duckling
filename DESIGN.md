@@ -196,16 +196,18 @@ empty. The setting is per conversion and the pipeline loads each model on the
 first page that needs it, so one warm pipeline serves both modes and switching
 reloads nothing.
 
-**docling.rs writes no page breaks for a PDF, and Duckling inserts them.** Its
-markup for a PDF carries `PageInfo` nodes and no `<page_break/>`, where the
-reference archive in its own corpus carries one per page boundary, and the
-specification ties page images to segments split on breaks. So before either
-DocLang output Duckling puts a break before every page after the first when
-the converter marked pages and wrote no breaks; the spreadsheet, slide and RTF
-backends write their own and are left alone. Otherwise Duckling passes the
-markup through as the engine writes it; a converter that rewrote the engine's
-output would be hiding what upstream needs to hear. A conversion docling.rs
-reports as partial says so beside the buttons.
+**The archive's page images follow the markup's pages.** The specification
+splits the markup on `<page_break/>` and ties page image N to segment N.
+docling.rs writes a break before the first element of each later page, so a
+page with nothing on it has no segment, and a paragraph threaded across a page
+boundary breaks inside the thread. `doclang::segment_pages` reads the same rule
+off the document to give each segment its source page, and the archive takes
+those pages' images in that order. When the segments it finds are not the
+markup's, the archive carries no page images and the result says so, because
+an image beside the wrong text is worse than none. Otherwise Duckling passes
+the markup through as the engine writes it; a converter that rewrote the
+engine's output would be hiding what upstream needs to hear. A conversion
+docling.rs reports as partial says so beside the buttons.
 
 **Conversion happens on one worker thread**, which owns the converter and a
 warm PDF pipeline, so the models load once per session. The window and the

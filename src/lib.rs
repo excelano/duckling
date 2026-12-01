@@ -518,7 +518,7 @@ impl Engine {
                 progress,
             )
         }));
-        let (mut document, status) = match converted {
+        let (document, status) = match converted {
             Ok(Ok(pair)) => pair,
             Ok(Err(e)) => return Err(e),
             Err(panic) => {
@@ -535,7 +535,6 @@ impl Engine {
         let mut notes = Vec::new();
         let rendered = match request.format {
             OutputFormat::Doclang | OutputFormat::DoclangArchive => {
-                doclang::insert_page_breaks(&mut document);
                 let (xml, assets) = doclang::export(&document);
                 if request.format == OutputFormat::Doclang {
                     let text = format!("{xml}\n");
@@ -546,7 +545,16 @@ impl Engine {
                     }
                 } else {
                     let pages = match self.page_images(format, &bytes) {
-                        Ok(pages) => pages,
+                        Ok(pages) if pages.is_empty() => pages,
+                        Ok(pages) => doclang::segment_images(&document, &xml, pages)
+                            .unwrap_or_else(|| {
+                                notes.push(
+                                    "No page images in the archive: its pages could not be \
+                                     matched to the source's"
+                                        .to_owned(),
+                                );
+                                Vec::new()
+                            }),
                         Err(e) => {
                             notes.push(format!("No page images in the archive: {e}"));
                             Vec::new()
