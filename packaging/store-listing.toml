@@ -71,7 +71,7 @@ Word, PowerPoint und Excel, aktuelle wie alte. PDF, digital oder gescannt. HTML,
 
 WAS HERAUSKOMMT
 
-DocLang, die offene Dokumentauszeichnung für Sprachmodelle, fertig zum Öffnen in Segler, bloß oder als Archiv, das ein Seitenbild je Seite und jedes Bild mitführt. Markdown, mit Überschriften, Listen und Tabellen. Doclings JSON, das alles behält, was docling.rs gefunden hat. Oder LaTeX. Oder ein Office-Dokument — ODT, ODS, ODP, DOCX oder XLSX — schlicht und gut gegliedert, mit den Bildern in der Datei; was dieses Format nicht halten kann, steht am Ergebnis, statt still wegzufallen.
+DocLang, die offene Dokumentauszeichnung für Sprachmodelle, fertig zum Öffnen in Segler, bloß oder als Archiv, das ein Seitenbild je Seite und jedes Bild mitführt. Markdown, mit Überschriften, Listen und Tabellen. Doclings JSON, das alles behält, was docling.rs gefunden hat. Oder LaTeX. Oder ein Office-Dokument (ODT, ODS, ODP, DOCX oder XLSX), schlicht und gut gegliedert, mit den Bildern in der Datei; was dieses Format nicht halten kann, steht am Ergebnis, statt still wegzufallen.
 
 WIE ES ARBEITET
 
@@ -93,7 +93,7 @@ Duckling ist Open Source unter der MIT-Lizenz, ebenso wie docling.rs, worauf es 
 [locales."de-de".apple]
 name = "Duckling Converter"
 subtitle = "Dokumente zu DocLang, offline"
-promotional-text = "Hinein: Word, PowerPoint, Excel, PDF und vierzig weitere Formate. Heraus: DocLang, Markdown, JSON, LaTeX oder Office-Formate — auf Ihrem Rechner, nichts wird gesendet."
+promotional-text = "Hinein: Word, PowerPoint, Excel, PDF und vierzig weitere Formate. Heraus: DocLang, Markdown, JSON, LaTeX oder Office-Formate. Auf Ihrem Rechner, nichts wird gesendet."
 keywords = "Markdown,umwandeln,PDF,Word,DOCX,ODT,ODS,ODP,XLSX,OCR,EPUB,DocLang,JSON,LaTeX"
 
 [locales."de-de".microsoft]
@@ -107,7 +107,7 @@ Gelesen wird mit docling.rs, der Rust-Portierung von IBMs Docling.
 """
 features = [
   "Schreibt DocLang, Markdown, docling-JSON, ein DocLang-Archiv oder LaTeX. Oder ODT, ODS, ODP, DOCX und XLSX, ein schlichtes Office-Dokument mit den Bildern in der Datei.",
-  "Wandelt eine Tabelle oder eine Präsentation in das jeweils andere Format um: XLSX zu ODS, ODS zu XLSX, PPTX zu ODP — angeboten, wenn jede Datei in der Warteschlange von dieser Art ist.",
+  "Wandelt eine Tabelle oder eine Präsentation in das jeweils andere Format um: XLSX zu ODS, ODS zu XLSX, PPTX zu ODP; angeboten, wenn jede Datei in der Warteschlange von dieser Art ist.",
   "Textebene bevorzugen: Sekunden statt Minuten bei einem PDF, das bereits Text enthält, ohne die Überschriften und Tabellen der Modelle. Ein Scan läuft weiter durch sie.",
   "Wandelt stapelweise um: Dateien oder einen ganzen Ordner hineinziehen, einmal wählen, Umwandeln drücken.",
   "Gescannte PDFs und Bilder lesen Modelle für Layout, Tabellenstruktur und OCR, die mit der Anwendung geliefert werden. Nach der Installation ist nichts nachzuladen.",
@@ -155,7 +155,7 @@ It does not edit. Duckling converts; correcting what a model got wrong is Segler
 
 OPEN SOURCE
 
-Duckling is open source under the MIT licence, the same as the converter it is built on: github.com/excelano/duckling.
+Duckling is open source under the MIT license, the same as the converter it is built on: github.com/excelano/duckling.
 """
 
 [locales."en-us".apple]
