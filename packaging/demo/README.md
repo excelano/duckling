@@ -56,6 +56,6 @@ it needs never reaches the shipped binary.
 **It is Python in a Rust repository** because the machine that writes them has
 no Office, no LibreOffice and no pandoc, and Rust
 has no PowerPoint writer worth taking a dependency on; Python has a mature
-library per format. The documents are committed precisely so that this trade is
+library per format. The documents are committed so that this trade is
 paid once, by whoever regenerates them, and never by anyone building or
 packaging the application.
