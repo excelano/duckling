@@ -128,8 +128,15 @@ if (-not $TargetDir) {
     }
 }
 
-$outputs = Get-ChildItem (Join-Path $TargetDir 'release\build') -Directory -Filter 'ort-sys-*' -ErrorAction SilentlyContinue |
-    ForEach-Object { Join-Path $_.FullName 'output' } |
+# Cargo keeps a build script's output in build\ort-sys-<hash>\output, or in
+# build\ort-sys\<hash>\run\stdout under the newer build-dir layout.
+$build = Join-Path $TargetDir 'release\build'
+$outputs = @(
+    Get-ChildItem $build -Directory -Filter 'ort-sys-*' -ErrorAction SilentlyContinue |
+        ForEach-Object { Join-Path $_.FullName 'output' }
+    Get-ChildItem (Join-Path $build 'ort-sys') -Directory -ErrorAction SilentlyContinue |
+        ForEach-Object { Join-Path $_.FullName 'run\stdout' }
+) |
     Where-Object { Test-Path $_ } |
     Sort-Object { (Get-Item $_).LastWriteTime } -Descending
 if (-not $outputs) {
