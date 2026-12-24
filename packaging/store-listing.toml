@@ -63,11 +63,11 @@ website = "https://excelano.com/duckling/"
 support = "https://excelano.com/support/?app=Duckling&channel=Mac%20App%20Store"
 privacy = "https://excelano.com/legal/#duckling"
 description = """
-Dokumente kommen als Word-Dateien, Foliensätze, Arbeitsmappen, PDFs und Scans. Was ein Sprachmodell, ein Suchindex oder ein versioniertes Repository will, ist einfacher, strukturierter Text. Duckling ist der Schritt dazwischen.
+Dokumente kommen als Textdokumente, Foliensätze, Arbeitsmappen, PDFs und Scans. Was ein Sprachmodell, ein Suchindex oder ein versioniertes Repository will, ist einfacher, strukturierter Text. Duckling ist der Schritt dazwischen.
 
 WAS HINEINGEHT
 
-Word, PowerPoint und Excel, aktuelle wie alte. PDF, digital oder gescannt. HTML, EPUB, RTF, OpenDocument, Apple Pages, Numbers und Keynote, E-Mail, Visio, Markdown, CSV und rund vierzig Formate insgesamt, gelesen von docling.rs, der quelloffenen Rust-Portierung von IBMs Docling.
+Textdokumente, Foliensätze und Arbeitsmappen: DOCX, PPTX und XLSX, ihre älteren Formen DOC, PPT und XLS sowie OpenDocument. PDF, digital oder gescannt. HTML, EPUB, RTF, E-Mail, Markdown, CSV und rund vierzig Formate insgesamt, gelesen von docling.rs, einem quelloffenen, in Rust geschriebenen Konverter.
 
 WAS HERAUSKOMMT
 
@@ -93,8 +93,8 @@ Duckling ist Open Source unter der MIT-Lizenz, ebenso wie docling.rs, worauf es 
 [locales."de-de".apple]
 name = "Duckling Converter"
 subtitle = "Dokumente zu DocLang, offline"
-promotional-text = "Hinein: Word, PowerPoint, Excel, PDF und vierzig weitere Formate. Heraus: DocLang, Markdown, JSON, LaTeX oder Office-Formate. Auf Ihrem Rechner, nichts wird gesendet."
-keywords = "Markdown,umwandeln,PDF,Word,DOCX,ODT,ODS,ODP,XLSX,OCR,EPUB,DocLang,JSON,LaTeX"
+promotional-text = "Hinein: DOCX, PPTX, XLSX, PDF und vierzig weitere Formate. Heraus: DocLang, Markdown, JSON, LaTeX oder Office-Formate. Auf Ihrem Rechner, nichts wird gesendet."
+keywords = "Markdown,umwandeln,PDF,DOCX,PPTX,ODT,ODS,ODP,XLSX,OCR,EPUB,DocLang,JSON,LaTeX"
 
 [locales."de-de".microsoft]
 name = "Duckling"
@@ -131,11 +131,11 @@ website = "https://excelano.com/duckling/"
 support = "https://excelano.com/support/?app=Duckling&channel=Mac%20App%20Store"
 privacy = "https://excelano.com/legal/#duckling"
 description = """
-Documents arrive as Word files, slide decks, workbooks, PDFs and scans. What a language model, a search index or a version-controlled repository wants is plain, structured text. Duckling is the step between.
+Documents arrive as text documents, slide decks, workbooks, PDFs and scans. What a language model, a search index or a version-controlled repository wants is plain, structured text. Duckling is the step between.
 
 WHAT GOES IN
 
-Word, PowerPoint and Excel, current and legacy. PDF, digital or scanned. HTML, EPUB, RTF, OpenDocument, Apple Pages, Numbers and Keynote, email, Visio, Markdown, CSV, and some forty formats in all, read by docling.rs, the open-source Rust port of IBM's Docling.
+Text documents, slide decks and workbooks: DOCX, PPTX and XLSX, their older DOC, PPT and XLS forms, and OpenDocument. PDF, digital or scanned. HTML, EPUB, RTF, email, Markdown, CSV, and some forty formats in all, read by docling.rs, an open-source converter written in Rust.
 
 WHAT COMES OUT
 
@@ -161,8 +161,8 @@ Duckling is open source under the MIT license, the same as the converter it is b
 [locales."en-us".apple]
 name = "Duckling Converter"
 subtitle = "Documents to DocLang, offline"
-promotional-text = "Drop in Word, PowerPoint, Excel, PDF and forty other formats. Get DocLang, Markdown, JSON, LaTeX or an office file back, on your own machine, with nothing sent anywhere."
-keywords = "markdown,convert,pdf,word,docx,odt,ocr,epub,doclang,json,latex"
+promotional-text = "Drop in DOCX, PPTX, XLSX, PDF and forty other formats. Get DocLang, Markdown, JSON, LaTeX or an office file back, on your own machine, with nothing sent anywhere."
+keywords = "markdown,convert,pdf,docx,pptx,xlsx,odt,ocr,epub,doclang,json,latex"
 
 [locales."en-us".microsoft]
 name = "Duckling"
