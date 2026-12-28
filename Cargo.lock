@@ -242,7 +242,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "x11rb",
 ]
 
@@ -633,12 +633,13 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "calamine"
-version = "0.38.0"
+version = "0.39.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f431b67cba6122a1f7d26b7adafc71bbdf07026095fe811f5efc025d8748e1d8"
+checksum = "9398389a38765d5f346e2c6fff6515d2b222b3d1578c1177bc2222e9e5f17710"
 dependencies = [
  "atoi_simd",
  "byteorder",
+ "cfb",
  "chrono",
  "codepage",
  "encoding_rs",
@@ -718,6 +719,17 @@ dependencies = [
  "jobserver",
  "libc",
  "shlex",
+]
+
+[[package]]
+name = "cfb"
+version = "0.16.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fef29b910ef2b9dbecc60168d1568d643c633b0518af970c17e83bd5f6e2c94f"
+dependencies = [
+ "fnv",
+ "uuid",
+ "web-time",
 ]
 
 [[package]]
@@ -1284,9 +1296,9 @@ dependencies = [
 
 [[package]]
 name = "docling"
-version = "2.89.1"
+version = "2.94.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85347a41ee67ba185aa578752e2e24392555bb9551c8f57c1081f669f30e1287"
+checksum = "1aa85570d94033df24316e299c56c236530738db727f1dff261964fcb1c0360d"
 dependencies = [
  "aes",
  "base64 0.22.1",
@@ -1323,9 +1335,9 @@ dependencies = [
 
 [[package]]
 name = "docling-asr"
-version = "2.89.1"
+version = "2.94.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f39e1799b3cb70b693e7a268ad5830fad19d1c8b0f5dacb941a28f05fc1c321"
+checksum = "c5b9ecfad960f4bb11cc2a087436c55564c11f56684aa22a05bba1255af61f73"
 dependencies = [
  "docling-core",
  "docling-onnx",
@@ -1336,9 +1348,9 @@ dependencies = [
 
 [[package]]
 name = "docling-core"
-version = "2.89.1"
+version = "2.94.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf05a22bfe1227354161ebe68e9056420812a1355b1a38849253f38f9f32b3fb"
+checksum = "2298ddc839d4dce4b3837632358a8a5033ad71a2ca0ad721df3659adaec29659"
 dependencies = [
  "libc",
  "png 0.18.1",
@@ -1350,9 +1362,9 @@ dependencies = [
 
 [[package]]
 name = "docling-onnx"
-version = "2.89.1"
+version = "2.94.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "889f642bfff26e56dd36c2539e7f697de0a7914827199b066808cfd56904f5b1"
+checksum = "5d5069743706eb4e6f4468f83d9348e57b064ce6a2fbe6f876ac1ab3fe6e0789"
 dependencies = [
  "docling-core",
  "libloading 0.8.9",
@@ -1361,9 +1373,9 @@ dependencies = [
 
 [[package]]
 name = "docling-pdf"
-version = "2.89.1"
+version = "2.94.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "98b1d0bdbe807e241c8179e1d54f06868635263f8b2c16334977cc1be78e463c"
+checksum = "dc6bebaec6c2804da37ef5e3bea86e10aefd1c47211b361f2776967036f81ffa"
 dependencies = [
  "docling-core",
  "docling-onnx",
@@ -1672,7 +1684,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4188,7 +4200,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4914,7 +4926,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5417,8 +5429,6 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "waddle-core"
 version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6c7f76de1657f7b43b2fff9b4d3476b7712fb021a3cbcbb88ce7510751ca62c"
 dependencies = [
  "docling-core",
  "resvg",
@@ -5899,7 +5909,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
