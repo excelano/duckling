@@ -10,22 +10,22 @@
 # Nothing else reads this. The GitHub release, the Debian changelog and the
 # AppStream entry take commit subjects.
 
-version = "0.7.0"
+version = "0.8.0"
 
 [locales."de-de"]
 whats-new = """
-Duckling konvertiert jetzt auch nach Typst: das Dokument als Typst-Markup, die Bilder in einem Ordner neben der .typ-Datei.
+Eine manipulierte XLS-, XLSB- oder ODS-Datei kann Duckling nicht mehr zum Absturz bringen oder den Arbeitsspeicher füllen.
 
-Dokumente liest jetzt docling.rs 2.89. Links in DocLang-Dateien kommen im konvertierten Dokument an, und ein Absatz, der über einen Seitenwechsel läuft, kommt in einem Stück heraus.
+Dokumente liest jetzt docling.rs 2.94. Formeln aus Word-Dokumenten behalten Pfeile, Brüche, Klammern und die Ausrichtung mehrzeiliger Gleichungen in einer Schreibweise, die LaTeX-Programme lesen können. In Typst-Ausgaben werden Brüche ohne Klammern und eingerahmte Formeln jetzt richtig umgesetzt.
 
-Kann eine Seite eines gescannten Buchpakets nicht gelesen werden, nennt das Ergebnis jetzt die Seite und den Grund. Ein DocLang-Archiv hält jedes Seitenbild neben dem Text seiner eigenen Seite, auch wenn ein PDF eine leere Seite hat. Eine ODT-, DOCX- oder ODP-Datei endet nicht mehr auf einer leeren Seite oder Folie, und ODP, ODS und XLSX führen Seitengrößen nicht mehr als Inhalt auf, der nicht übernommen werden konnte.
+Bilder in PDF-Dateien, die aus vielen schmalen Streifen bestehen, brauchen bei der Texterkennung deutlich weniger Zeit und Speicher.
 """
 
 [locales."en-us"]
 whats-new = """
-Duckling now converts to Typst: the document as Typst markup, with its pictures in a folder beside the .typ file.
+A crafted XLS, XLSB or ODS file can no longer crash Duckling or fill its memory.
 
-Documents are now read by docling.rs 2.89. Links in DocLang files now reach the converted document, and a paragraph that runs across a page break comes out in one piece.
+Documents are now read by docling.rs 2.94. Formulas from Word documents keep their arrows, fractions, brackets and the alignment of multi-line equations in a form LaTeX programs can read. In Typst output, fractions written without braces and boxed formulas now come out correctly.
 
-When a page of a scanned book package cannot be read, the result now names the page and the reason. A DocLang archive keeps each page image beside the text from its own page, also when a PDF has a blank page. An ODT, DOCX or ODP no longer ends on an empty page or slide, and ODP, ODS and XLSX no longer list page sizes as content they could not carry.
+Pictures in a PDF that are drawn as many thin strips take much less time and memory during text recognition.
 """
