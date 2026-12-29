@@ -7,14 +7,16 @@
   the binary, the Linux desktop entry's basename and this bundle all say
   `duckling` and only the product name differs.
 
-  No `CFBundleDocumentTypes` and no `UTExportedTypeDeclarations`. Duckling
-  owns no format, and on this platform it claims none either - not because it
-  could not (an `LSHandlerRank` of Alternate is what the desktop entry and the
-  MSIX association say here), but because a document opened through Open With
-  arrives as an Apple Event and not as an argument, and receiving one needs
-  the `unsafe` module slipcase-desktop carries for it. Both halves or neither;
-  DESIGN.md 8 says why it is neither in this release, and README.md beside
-  this what it costs a person.
+  `CFBundleDocumentTypes` lists the types the desktop entry and the MSIX list,
+  apart from Markdown and CSV, so that Finder offers Duckling under Open With.
+  `LSHandlerRank` is Alternate, which leaves a type with the application that
+  owns it. Markdown and CSV are left out because TextEdit opens them only as
+  plain text: an application that names the type wins over it at any rank, so
+  naming them would take them from TextEdit. The role is Viewer because the
+  file opened is read and left alone. There is no type declaration: every one
+  of these is somebody else's and has a system identifier. The files arrive as
+  an Apple Event, which `src/opened_document.rs` receives; without it AppKit
+  would refuse them.
 
   `LSApplicationCategoryType` is required by App Store Connect and is refused
   at upload without one. Productivity is the honest fit: this turns documents
@@ -80,6 +82,33 @@
 	<string>@BUILD@</string>
 	<key>CFBundleIconFile</key>
 	<string>duckling</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Document</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.adobe.pdf</string>
+				<string>org.openxmlformats.wordprocessingml.document</string>
+				<string>org.openxmlformats.presentationml.presentation</string>
+				<string>org.openxmlformats.spreadsheetml.sheet</string>
+				<string>com.microsoft.word.doc</string>
+				<string>com.microsoft.powerpoint.ppt</string>
+				<string>com.microsoft.excel.xls</string>
+				<string>org.oasis-open.opendocument.text</string>
+				<string>org.oasis-open.opendocument.presentation</string>
+				<string>org.oasis-open.opendocument.spreadsheet</string>
+				<string>org.idpf.epub-container</string>
+				<string>public.rtf</string>
+				<string>public.html</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>

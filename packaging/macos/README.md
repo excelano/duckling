@@ -98,16 +98,15 @@ file given as a command-line argument (`open --args`) cannot be read at all,
 argument route is used. A file the sandboxed process writes carries
 `com.apple.quarantine`.
 
-## No document types
+## Document types
 
-`Info.plist.in` declares no `CFBundleDocumentTypes`, so Finder offers no Open
-With. A document opened through Open With reaches a Mac application as an Apple
-Event, not as an argument, and `main.rs` reads arguments; receiving the event
-is the `unsafe` module slipcase-desktop carries in `src/opened_document.rs`,
-and `CLAUDE.md` makes adding one a decision to take with David. Declaring the
-types without the handler would have Finder offer Duckling and AppKit refuse
-the document with a dialog blaming the application. Drops, the Add buttons and
-the Dock work without it.
+`Info.plist.in` lists the types Duckling is offered for under Open With, at the
+rank Alternate, and says why Markdown and CSV are not among them. A type no
+other application on the Mac opens does open in Duckling. The files
+reach the application as an Apple Event and not as arguments, and
+`src/opened_document.rs` receives it, at launch and in a running window. The
+sandbox grants an opened file as it grants a dropped one: the file and not its
+folder.
 
 ## The private-symbol check
 

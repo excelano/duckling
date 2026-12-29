@@ -280,12 +280,10 @@ of them is somebody else's to name and to draw, so a file manager offers
 Duckling under Open With for a PDF without making it the default. Nothing on
 Windows writes an extension's default value, and `uninstall.ps1` never removes
 a `UserChoice`: that key is always somebody else's decision. The bundle
-declares no `CFBundleDocumentTypes` at all, because an opened document reaches
-a Mac application as an Apple Event rather than an argument, receiving one is
-the `unsafe` module slipcase-desktop carries, and `CLAUDE.md` makes that a
-decision to take with David; declaring the types without the handler would
-have Finder offer Duckling and AppKit refuse the document. So there is no Open
-With on macOS, and the listing's Open With claim is scoped to Windows.
+lists the same types at the rank Alternate, apart from Markdown and CSV, which
+it would take from TextEdit. On macOS an opened document
+reaches the application as an Apple Event rather than an argument, and
+receiving one is `src/opened_document.rs`, the one module that writes `unsafe`.
 
 **The sandbox grants a file, not its folder, and the application asks for the
 folder.** The open panel's grant covers the file and not its directory, and

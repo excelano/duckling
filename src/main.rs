@@ -21,6 +21,12 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod fallback_fonts;
+// The one exception to `deny(unsafe_code)` above, and the only module in this
+// application that writes `unsafe`. macOS is the only platform of the three
+// that does not deliver an opened document as an argument.
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+mod opened_document;
 mod right_to_left;
 mod system_theme;
 
@@ -172,10 +178,16 @@ fn main() -> eframe::Result {
     let paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     // Before any thread exists; see the function's own comment.
     let models = duckling::locate_assets();
+    // Before `eframe`, because macOS dispatches the documents that launched this
+    // application before `eframe`'s creation closure is reached.
+    #[cfg(target_os = "macos")]
+    opened_document::watch();
     let result = eframe::run_native(
         "Duckling",
         options,
         Box::new(move |cc| {
+            #[cfg(target_os = "macos")]
+            opened_document::wake_with(&cc.egui_ctx);
             system_theme::follow(&cc.egui_ctx);
             let ctx = cc.egui_ctx.clone();
             let worker = Worker::spawn(move || ctx.request_repaint());
@@ -848,6 +860,13 @@ impl App {
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.apply_events();
+        #[cfg(target_os = "macos")]
+        {
+            let opened = opened_document::taken();
+            if !opened.is_empty() {
+                self.add_paths(&opened);
+            }
+        }
         self.revalidate_format();
         // egui 0.36 folded `TopBottomPanel` and `SidePanel` into one `Panel`.
         egui::Panel::top("toolbar").show(ui, |ui| {

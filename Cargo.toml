@@ -81,6 +81,17 @@ ico = "0.5"
 # module and the reasoning is there. Already in the tree under accesskit.
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+# `src/opened_document.rs`, which receives the documents a person opens from
+# Finder: macOS delivers them as an Apple Event and never as arguments. All four
+# are already in the tree on this target under `winit` and `rfd`; the Apple
+# Event types add two more binding crates from the same family. Features are
+# named rather than taken. segler carries the same lines for the same reason.
+block2 = "0.6"
+objc2 = { version = "0.6", default-features = false, features = ["std"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSURL", "NSData", "NSAppleEventManager", "NSAppleEventDescriptor", "NSNotification", "NSOperation", "block2", "objc2-core-services"] }
+
 # Mac App Store review refuses, under Guideline 2.5.1, a binary that references
 # `_CGSSetWindowBackgroundBlurRadius`, a private CoreGraphics symbol nothing
 # here calls. `winit` 0.30.13 declares it in `platform_impl/macos/ffi.rs` and

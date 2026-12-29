@@ -37,4 +37,5 @@ ONNX Runtime and oniguruma, plus DirectML on Windows; another C dependency is Da
 (`~/notes/pure_rust_preference.md`). `+crt-static` stays absent on Windows, and `check-imports.ps1`
 refusing a DLL goes to David, not into its list. Nothing under `packaging/windows` may write an
 extension's default value or remove a `UserChoice`. `src/lib.rs` is `forbid(unsafe_code)` and
-`src/main.rs` is `deny`; lifting it for a platform module is David's decision.
+`src/main.rs` is `deny`, lifted for `src/opened_document.rs` alone; lifting it for another platform
+module is David's decision.
