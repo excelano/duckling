@@ -140,7 +140,10 @@ into a second format. The **preview** shows the selected job: the output path
 with Open and Show in folder, and the written text in a read-only monospace
 editor capped at 256 KB with a line saying so when the file is longer. A
 DocLang archive previews as the `document.xml` inside it and an office package
-as the document rendered to Markdown, since a person cannot read a zip. The
+as the document rendered to Markdown, since a person cannot read a zip. egui's
+own fonts are Latin, Greek and Cyrillic; for any other script the window finds
+a font on the machine (`src/fallback_fonts.rs`), and it puts Arabic and Hebrew
+in reading order, which egui does not (`src/right_to_left.rs`). The
 **status line** counts the queue by state and carries the last thing that
 happened.
 

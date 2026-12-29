@@ -41,6 +41,12 @@ opener = { version = "0.8", features = ["reveal"] }
 # extension the exporter names them by, and page images for an image input.
 # The decoders are docling's own set, already in the tree; each is pure Rust.
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff"] }
+# `src/fallback_fonts.rs` finds a font on the machine for a script egui's own
+# fonts lack, and `src/right_to_left.rs` puts Arabic and Hebrew in reading
+# order. All three are already in the tree and pure Rust.
+fontdb = { version = "0.24", default-features = false, features = ["fs", "memmap", "fontconfig"] }
+ttf-parser = "0.25"
+unicode-bidi = "0.3"
 
 [features]
 # A build with no ONNX Runtime in it, for the one Mac none is built for.

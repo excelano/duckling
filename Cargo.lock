@@ -1476,11 +1476,14 @@ version = "0.8.0"
 dependencies = [
  "docling",
  "eframe",
+ "fontdb",
  "ico",
  "image",
  "opener",
  "potext",
  "rfd",
+ "ttf-parser",
+ "unicode-bidi",
  "waddle-core",
  "zbus",
 ]

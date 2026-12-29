@@ -20,6 +20,8 @@
 // somewhere to go.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod fallback_fonts;
+mod right_to_left;
 mod system_theme;
 
 /// The messages this window draws, in the language the desktop asks for.
@@ -49,6 +51,8 @@ use duckling::{
     OutputFormat, Rejection, Request, Worker,
 };
 use eframe::egui::{self, RichText};
+use fallback_fonts::FallbackFonts;
+use right_to_left::ReadingOrder;
 
 /// Reverse-DNS on macOS, the desktop entry's basename on Linux, the window
 /// class a Wayland compositor matches an icon against.
@@ -175,7 +179,7 @@ fn main() -> eframe::Result {
             system_theme::follow(&cc.egui_ctx);
             let ctx = cc.egui_ctx.clone();
             let worker = Worker::spawn(move || ctx.request_repaint());
-            let mut app = App::new(worker);
+            let mut app = App::new(worker, FallbackFonts::spawn(cc.egui_ctx.clone()));
             if models.is_none() {
                 app.status =
                     t("No models found beside the application; PDFs and images will not convert")
@@ -237,10 +241,12 @@ struct App {
     folder: Option<PathBuf>,
     selected: Option<JobId>,
     status: String,
+    fallback_fonts: FallbackFonts,
+    reading_order: ReadingOrder,
 }
 
 impl App {
-    fn new(worker: Worker) -> Self {
+    fn new(worker: Worker, fallback_fonts: FallbackFonts) -> Self {
         App {
             worker,
             jobs: Vec::new(),
@@ -251,6 +257,8 @@ impl App {
             folder: None,
             selected: None,
             status: String::new(),
+            fallback_fonts,
+            reading_order: ReadingOrder::default(),
         }
     }
 
@@ -353,6 +361,7 @@ impl App {
         }
         let id = JobId(self.next_id);
         self.next_id += 1;
+        self.fallback_fonts.cover(&path.to_string_lossy());
         self.jobs.push(Job {
             id,
             source: path.to_path_buf(),
@@ -482,6 +491,7 @@ impl App {
                         t("Wrote {file}"),
                         &[("file", &outcome.output.display().to_string())],
                     );
+                    self.fallback_fonts.cover(&outcome.preview);
                     self.set_state(id, JobState::Done(outcome));
                 }
                 Event::Finished(id, Err(message)) => {
@@ -777,9 +787,20 @@ impl App {
                     .auto_shrink([false, false])
                     .show(ui, |ui| {
                         let mut text = outcome.preview.as_str();
+                        let color = ui.visuals().widgets.inactive.text_color();
+                        let font = egui::TextStyle::Monospace.resolve(ui.style());
+                        let mut layouter = |ui: &egui::Ui,
+                                            text: &dyn egui::TextBuffer,
+                                            width: f32| {
+                            let text = text.as_str().to_owned();
+                            let laid_out = ui
+                                .fonts_mut(|fonts| fonts.layout(text, font.clone(), color, width));
+                            self.reading_order.apply(laid_out)
+                        };
                         ui.add(
                             egui::TextEdit::multiline(&mut text)
                                 .code_editor()
+                                .layouter(&mut layouter)
                                 .desired_width(f32::INFINITY),
                         );
                     });
