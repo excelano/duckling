@@ -13,7 +13,7 @@ output rules) that knows nothing about a window, and a binary half
 
 The converter is `docling`, docling.rs, from crates.io at a published version
 and never a path dependency in a committed manifest; the office writer is
-`waddle-core`, from its release tag on GitHub. Duckling adds no conversion logic. It composes the
+`waddle-core`, the same way. Duckling adds no conversion logic. It composes the
 two, and where a conversion is wrong the issue goes to whichever of them it
 belongs to.
 

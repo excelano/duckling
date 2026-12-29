@@ -5535,7 +5535,8 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "waddle-core"
 version = "0.9.0"
-source = "git+https://github.com/excelano/waddle?tag=v0.9.0#eb3d4acbfcd0e7a404992e123e4fb95916c2c877"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db97ff03418f7102aac35f6e4ab2f10056f5511baf4aead89577df0c57d8a9c0"
 dependencies = [
  "docling-core",
  "resvg",
