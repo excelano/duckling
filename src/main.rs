@@ -58,7 +58,6 @@ use duckling::{
 };
 use eframe::egui::{self, RichText};
 use fallback_fonts::FallbackFonts;
-use right_to_left::ReadingOrder;
 
 /// Reverse-DNS on macOS, the desktop entry's basename on Linux, the window
 /// class a Wayland compositor matches an icon against.
@@ -254,7 +253,6 @@ struct App {
     selected: Option<JobId>,
     status: String,
     fallback_fonts: FallbackFonts,
-    reading_order: ReadingOrder,
 }
 
 impl App {
@@ -270,7 +268,6 @@ impl App {
             selected: None,
             status: String::new(),
             fallback_fonts,
-            reading_order: ReadingOrder::default(),
         }
     }
 
@@ -807,7 +804,7 @@ impl App {
                             let text = text.as_str().to_owned();
                             let laid_out = ui
                                 .fonts_mut(|fonts| fonts.layout(text, font.clone(), color, width));
-                            self.reading_order.apply(laid_out)
+                            right_to_left::ordered(ui, laid_out)
                         };
                         ui.add(
                             egui::TextEdit::multiline(&mut text)

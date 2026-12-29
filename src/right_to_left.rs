@@ -13,30 +13,41 @@
 use std::ops::Range;
 use std::sync::Arc;
 
-use eframe::egui::{Galley, Rect};
+use eframe::egui::{Galley, Id, Rect, Ui};
 use eframe::epaint::text::{Glyph, PlacedRow, Row};
 use unicode_bidi::{BidiInfo, ParagraphInfo};
 
-/// The last text put in order, so that a frame that draws the same one again
-/// does no work.
-#[derive(Default)]
-pub struct ReadingOrder {
-    last: Option<(Arc<Galley>, Arc<Galley>)>,
+/// A laid-out text with its right-to-left words in reading order.
+pub fn ordered(ui: &Ui, laid_out: Arc<Galley>) -> Arc<Galley> {
+    if !laid_out.job.text.chars().any(is_right_to_left) {
+        return laid_out;
+    }
+    ui.data_mut(|data| {
+        data.get_temp_mut_or_default::<ReadingOrder>(Id::NULL)
+            .apply(laid_out)
+    })
+}
+
+/// The texts put in order, by the layout each came from, so that a frame that
+/// draws the same ones again does no work. egui keeps a layout while it is
+/// drawn, and this lets go of one when egui has.
+#[derive(Clone, Default)]
+struct ReadingOrder {
+    known: Vec<(Arc<Galley>, Arc<Galley>)>,
 }
 
 impl ReadingOrder {
-    pub fn apply(&mut self, laid_out: Arc<Galley>) -> Arc<Galley> {
-        if let Some((from, to)) = &self.last {
-            if Arc::ptr_eq(from, &laid_out) {
-                return to.clone();
-            }
+    fn apply(&mut self, laid_out: Arc<Galley>) -> Arc<Galley> {
+        let known = self
+            .known
+            .iter()
+            .find(|(from, _)| Arc::ptr_eq(from, &laid_out));
+        if let Some((_, ordered)) = known {
+            return ordered.clone();
         }
-        let ordered = if laid_out.job.text.chars().any(is_right_to_left) {
-            Arc::new(in_reading_order(&laid_out))
-        } else {
-            laid_out.clone()
-        };
-        self.last = Some((laid_out, ordered.clone()));
+        self.known.retain(|(from, _)| Arc::strong_count(from) > 1);
+        let ordered = Arc::new(in_reading_order(&laid_out));
+        self.known.push((laid_out, ordered.clone()));
         ordered
     }
 }
@@ -55,11 +66,28 @@ fn in_reading_order(laid_out: &Galley) -> Galley {
     let mut lines = laid_out.job.text.split('\n');
     for rows in galley.rows.split_inclusive_mut(|row| row.ends_with_newline) {
         let line = lines.next().unwrap_or_default();
+        let line = match rows {
+            [row] if laid_out.elided => &shown(line, &row.row),
+            _ => line,
+        };
         if line.chars().any(is_right_to_left) {
             order_line(line, rows, laid_out.pixels_per_point);
         }
     }
     galley
+}
+
+/// What is left of a line that was cut off to fit, with its ellipsis.
+fn shown(line: &str, row: &Row) -> String {
+    let count = glyph_units(row).len().saturating_sub(1);
+    let units = units(line);
+    let end = match count {
+        0 => 0,
+        _ => units
+            .get(count - 1)
+            .map_or(line.len(), |unit| unit.range.end),
+    };
+    format!("{}…", &line[..end])
 }
 
 /// One line of the text, over the rows it was wrapped into.

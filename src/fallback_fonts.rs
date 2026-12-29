@@ -43,7 +43,8 @@ impl FallbackFonts {
                     let Some(font) = best_font(system, &missing) else {
                         break;
                     };
-                    missing.retain(|c| !font.covered.contains(c));
+                    missing.retain(|c| !font.characters.contains(c));
+                    settled.extend(font.characters);
                     context.add_font(font.insert);
                     context.request_repaint();
                 }
@@ -75,18 +76,27 @@ fn built_in_characters() -> HashSet<char> {
         let Ok(face) = Face::parse(&data.font, data.index) else {
             continue;
         };
-        for table in face.tables().cmap.iter().flat_map(|cmap| cmap.subtables) {
-            if table.is_unicode() {
-                table.codepoints(|c| characters.extend(char::from_u32(c)));
-            }
+        characters.extend(characters_of(&face));
+    }
+    characters
+}
+
+fn characters_of(face: &Face) -> HashSet<char> {
+    let mut characters = HashSet::new();
+    for table in face.tables().cmap.iter().flat_map(|cmap| cmap.subtables) {
+        if table.is_unicode() {
+            table.codepoints(|c| characters.extend(char::from_u32(c)));
         }
     }
+    characters.retain(|c| has(face, *c));
     characters
 }
 
 struct Found {
     insert: FontInsert,
-    covered: BTreeSet<char>,
+    /// All it has and not only what was asked for: adding a font makes egui
+    /// rebuild the others, which a person typing feels.
+    characters: HashSet<char>,
 }
 
 /// The font that has the most of `missing`, and among equals the plainest.
@@ -104,10 +114,9 @@ fn best_font(system: &Database, missing: &BTreeSet<char>) -> Option<Found> {
         })
         .max_by_key(|(rank, _)| *rank)?;
 
-    let (bytes, index, covered) = system.with_face_data(info.id, |data, index| {
+    let (bytes, index, characters) = system.with_face_data(info.id, |data, index| {
         let face = Face::parse(data, index).ok()?;
-        let covered = missing.iter().copied().filter(|c| has(&face, *c)).collect();
-        Some((data.to_vec(), index, covered))
+        Some((data.to_vec(), index, characters_of(&face)))
     })??;
     let mut data = FontData::from_owned(bytes);
     data.index = index;
@@ -119,7 +128,7 @@ fn best_font(system: &Database, missing: &BTreeSet<char>) -> Option<Found> {
         .to_vec();
     Some(Found {
         insert: FontInsert::new(&info.post_script_name, data, families),
-        covered,
+        characters,
     })
 }
 
