@@ -109,7 +109,7 @@ mod tests {
 
     fn pages_doc(nodes: Vec<Node>) -> DoclingDocument {
         let mut doc = DoclingDocument::new("t");
-        doc.nodes = nodes;
+        *doc.nodes_mut() = nodes;
         doc
     }
 
@@ -148,7 +148,7 @@ mod tests {
     fn export_pairs_the_markup_names_with_png_bytes() {
         let png = as_png(&tiny_bmp()).unwrap();
         let mut doc = DoclingDocument::new("t");
-        doc.nodes = vec![Node::Picture {
+        *doc.nodes_mut() = vec![Node::Picture {
             caption: Some("A".into()),
             caption_href: None,
             image: Some(docling::PictureImage {

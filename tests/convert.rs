@@ -223,13 +223,32 @@ fn docx_to_odt_and_docx_write_packages_with_the_picture() {
             "{}",
             outcome.preview
         );
-        assert!(
-            outcome.notes.iter().any(|n| n.contains("furniture")),
-            "the page header docling puts on the furniture layer is reported: {:?}",
-            outcome.notes
-        );
+        assert!(outcome.notes.is_empty(), "{:?}", outcome.notes);
         std::fs::remove_dir_all(&out).unwrap();
     }
+}
+
+/// What waddle leaves out of a package is a note on the result: here a table
+/// cannot hold the document's prose.
+#[test]
+fn what_a_package_leaves_out_is_a_note() {
+    let out = fresh_dir("left-out");
+    let source = out.join("prose.html");
+    std::fs::write(
+        &source,
+        "<p>prose</p><table><tr><td>a</td><td>b</td></tr></table>",
+    )
+    .unwrap();
+    let outcome = convert(&source, OutputFormat::Xlsx, &out).unwrap();
+    assert!(
+        outcome
+            .notes
+            .iter()
+            .any(|n| n.starts_with("Not carried into the package: paragraph")),
+        "{:?}",
+        outcome.notes
+    );
+    std::fs::remove_dir_all(&out).unwrap();
 }
 
 #[test]
