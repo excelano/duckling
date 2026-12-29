@@ -202,12 +202,10 @@ reloads nothing.
 
 **The archive's page images follow the markup's pages.** The specification
 splits the markup on `<page_break/>` and ties page image N to segment N.
-docling.rs writes a break before the first element of each later page, so a
-page with nothing on it has no segment, and a paragraph threaded across a page
-boundary breaks inside the thread. `doclang::segment_pages` reads the same rule
-off the document to give each segment its source page, and the archive takes
-those pages' images in that order. When the segments it finds are not the
-markup's, the archive carries no page images and the result says so, because
+docling.rs writes a break for every page the source declares, a blank one
+included, so segment N is page N and the archive takes the page images as they
+come. When there are not as many segments as images, the archive carries no
+page images and the result says so, because
 an image beside the wrong text is worse than none. Otherwise Duckling passes
 the markup through as the engine writes it; a converter that rewrote the
 engine's output would be hiding what upstream needs to hear. A conversion

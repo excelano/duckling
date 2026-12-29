@@ -581,15 +581,14 @@ impl Engine {
                 } else {
                     let pages = match self.page_images(format, &bytes) {
                         Ok(pages) if pages.is_empty() => pages,
-                        Ok(pages) => doclang::segment_images(&document, &xml, pages)
-                            .unwrap_or_else(|| {
-                                notes.push(
-                                    "No page images in the archive: its pages could not be \
+                        Ok(pages) => doclang::segment_images(&xml, pages).unwrap_or_else(|| {
+                            notes.push(
+                                "No page images in the archive: its pages could not be \
                                      matched to the source's"
-                                        .to_owned(),
-                                );
-                                Vec::new()
-                            }),
+                                    .to_owned(),
+                            );
+                            Vec::new()
+                        }),
                         Err(e) => {
                             notes.push(format!("No page images in the archive: {e}"));
                             Vec::new()

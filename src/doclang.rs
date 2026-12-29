@@ -10,49 +10,14 @@
 //! Author: David M. Anderson
 //! Built with AI assistance (Claude, Anthropic)
 
-use docling::{DoclingDocument, Node};
+use docling::DoclingDocument;
 
-/// The source page, 1-based in `PageInfo` order, of each segment the
-/// exporter writes. docling-core starts a segment at the first element on a
-/// page later than the last page written, so a page with nothing on it has
-/// none, and a paragraph threaded onto a later page starts that page's
-/// segment where its fragment does.
-pub fn segment_pages(document: &DoclingDocument) -> Vec<usize> {
-    let mut page = 0;
-    let mut written: Option<usize> = None;
-    let mut segments = Vec::new();
-    for node in &document.nodes {
-        let on = match node {
-            Node::PageInfo { .. } => {
-                page += 1;
-                continue;
-            }
-            Node::ProvContinuation {
-                page_skip, exact, ..
-            } => exact.map_or(page + page_skip, |p| p.page_no),
-            _ => page,
-        };
-        if written.is_none_or(|w| on > w) {
-            segments.push(on.max(1));
-            written = Some(on);
-        }
-    }
-    segments
-}
-
-/// The source's page images in the markup's segment order, one per segment.
-/// `None` when the segments the document implies are not the ones the
-/// markup has, or name a page the source did not render: an image beside
+/// The source's page images, when the markup has one segment for each.
+/// docling-core writes a break for every page the source declares, blank ones
+/// too, so segment N is page N. `None` when the counts differ: an image beside
 /// the wrong text is worse than none.
-pub fn segment_images(document: &DoclingDocument, xml: &str, mut pages: Pages) -> Option<Pages> {
-    let segments = segment_pages(document);
-    if segments.len() != page_count(xml) {
-        return None;
-    }
-    segments
-        .iter()
-        .map(|&p| pages.get_mut(p - 1).map(std::mem::take))
-        .collect()
+pub fn segment_images(xml: &str, pages: Pages) -> Option<Pages> {
+    (pages.len() == page_count(xml)).then_some(pages)
 }
 
 /// How many pages the markup declares: the breaks plus one. The archive may
@@ -132,6 +97,7 @@ const RELS: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use docling::Node;
 
     fn page(n: usize) -> Node {
         Node::PageInfo {
@@ -152,39 +118,30 @@ mod tests {
     }
 
     #[test]
-    fn segments_follow_the_exporters_page_breaks() {
+    fn every_declared_page_is_a_segment() {
         let docs = [
-            pages_doc(vec![page(1), text("a"), page(2), text("b"), page(3)]),
-            pages_doc(vec![page(1), text("a"), page(2), page(3), text("c")]),
-            pages_doc(vec![text("a")]),
+            vec![page(1), text("a"), page(2), text("b"), page(3), text("c")],
+            vec![page(1), text("a"), page(2), page(3), text("c")],
+            vec![page(1), page(2), text("b"), page(3)],
+            vec![page(1), page(2), page(3)],
         ];
-        let expected: [&[usize]; 3] = [&[1, 2], &[1, 3], &[1]];
-        for (doc, want) in docs.iter().zip(expected) {
-            assert_eq!(segment_pages(doc), want);
-            assert_eq!(page_count(&doc.export_to_doclang()), want.len());
+        for nodes in docs {
+            let xml = pages_doc(nodes).export_to_doclang();
+            assert_eq!(page_count(&xml), 3, "{xml}");
         }
-    }
-
-    #[test]
-    fn a_page_with_nothing_on_it_gets_no_image() {
-        let doc = pages_doc(vec![page(1), text("a"), page(2), page(3), text("c")]);
-        let xml = doc.export_to_doclang();
-        let pages = vec![b"one".to_vec(), b"two".to_vec(), b"three".to_vec()];
         assert_eq!(
-            segment_images(&doc, &xml, pages),
-            Some(vec![b"one".to_vec(), b"three".to_vec()])
+            page_count(&pages_doc(vec![text("a")]).export_to_doclang()),
+            1
         );
     }
 
     #[test]
     fn images_that_cannot_be_matched_are_left_out() {
-        let doc = pages_doc(vec![page(1), text("a"), page(2), text("b")]);
-        let xml = doc.export_to_doclang();
-        assert_eq!(segment_images(&doc, &xml, vec![b"one".to_vec()]), None);
-        assert_eq!(
-            segment_images(&doc, "<doclang/>", vec![Vec::new(); 2]),
-            None
-        );
+        let xml = pages_doc(vec![page(1), text("a"), page(2), text("b")]).export_to_doclang();
+        let two = vec![b"one".to_vec(), b"two".to_vec()];
+        assert_eq!(segment_images(&xml, two.clone()), Some(two));
+        assert_eq!(segment_images(&xml, vec![b"one".to_vec()]), None);
+        assert_eq!(segment_images("<doclang/>", vec![Vec::new(); 2]), None);
     }
 
     #[test]
