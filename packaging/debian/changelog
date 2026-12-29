@@ -1,3 +1,11 @@
+duckling (0.9.0) unstable; urgency=medium
+
+  * Open With on the Mac offers Duckling for the documents it reads
+  * The preview shows Chinese, Japanese, Korean, Arabic, Hebrew, Hindi and other scripts
+  * A DocLang archive of a PDF includes its blank pages
+
+ -- David M. Anderson <david.anderson@excelano.com>  Tue, 29 Dec 2026 14:53:38 -0600
+
 duckling (0.8.0) unstable; urgency=medium
 
   * A crafted XLS, XLSB or ODS file can no longer crash the app or fill its memory
