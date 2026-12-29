@@ -1950,7 +1950,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 ================================================================================
 BSD 3-Clause "New" or "Revised" License
-Used by: docling-pdf 2.94.2
+Used by: docling-pdf 2.127.1, docling-pdf 2.127.1
 ================================================================================
 
 Copyright 1990-2019 Adobe. All rights reserved.
@@ -2115,7 +2115,7 @@ THIS SOFTWARE.
 
 ================================================================================
 ISC License
-Used by: scraper 0.27.0
+Used by: scraper 0.29.0
 ================================================================================
 
 Copyright © 2016, June McEnroe <june@causal.agency>
@@ -2402,7 +2402,7 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: core-foundation-sys 0.8.7, core-foundation 0.9.4, core-graphics-types 0.1.3, core-graphics 0.23.2, euclid 0.22.14, string_cache 0.9.0
+Used by: core-foundation-sys 0.8.7, core-foundation 0.9.4, core-graphics-types 0.1.3, core-graphics 0.23.2, euclid 0.22.14, string_cache 0.11.0
 ================================================================================
 
 Copyright (c) 2012-2013 Mozilla Foundation
@@ -2654,7 +2654,7 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: html5ever 0.39.0, markup5ever 0.39.0, web_atoms 0.2.6
+Used by: html5ever 0.40.1, markup5ever 0.40.0, web_atoms 0.3.0
 ================================================================================
 
 Copyright (c) 2014 The html5ever Project Developers
@@ -4964,7 +4964,7 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: hybrid-array 0.4.16
+Used by: cmov 0.5.4, hybrid-array 0.4.16
 ================================================================================
 
 Copyright (c) 2022-2026 The RustCrypto Project Developers
@@ -5147,6 +5147,38 @@ Used by: debug_unsafe 0.1.4
 ================================================================================
 
 Copyright (c) 2025 Dmitry Rodionov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+================================================================================
+MIT License
+Used by: ctutils 0.4.9
+================================================================================
+
+Copyright (c) 2025-2026 The RustCrypto Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -5787,7 +5819,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ================================================================================
 MIT License
-Used by: lopdf 0.45.0
+Used by: lopdf 0.46.0
 ================================================================================
 
 MIT License
@@ -6532,7 +6564,7 @@ SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: accesskit 0.24.1, accesskit_atspi_common 0.18.1, accesskit_consumer 0.35.0, accesskit_consumer 0.36.0, accesskit_consumer 0.38.0, accesskit_macos 0.26.3, accesskit_unix 0.21.1, accesskit_windows 0.32.1, block2 0.5.1, block2 0.6.2, brotli-decompressor 5.0.3, chrono 0.4.46, dispatch2 0.3.1, dispatch 0.2.0, djvu-bitmap 0.45.0, djvu-bzz 0.45.0, djvu-iff 0.45.0, djvu-iw44 0.45.0, djvu-jb2 0.45.0, djvu-pixmap 0.45.0, djvu-zp 0.45.0, docling-core 2.94.2, docling-onnx 2.94.2, docling-pdf 2.94.2, docling 2.94.2, dpi 0.1.2, ecolor 0.36.2, eframe 0.36.2, egui-wgpu 0.36.2, egui-winit 0.36.2, egui 0.36.2, emath 0.36.2, epaint 0.36.2, libm 0.2.16, objc-sys 0.3.5, objc2-app-kit 0.2.2, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2, objc2-core-graphics 0.3.2, objc2-encode 4.1.0, objc2-foundation 0.2.2, objc2-foundation 0.3.2, objc2-metal 0.3.2, objc2-quartz-core 0.3.2, objc2 0.5.3, objc2 0.6.5, profiling 1.0.18, type-map 0.5.1, waddle-core 0.8.0, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.52.0, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows 0.62.2, windows_x86_64_gnu 0.52.6, windows_x86_64_msvc 0.52.6
+Used by: waddle-core 0.9.0, accesskit 0.24.1, accesskit_atspi_common 0.18.1, accesskit_consumer 0.35.0, accesskit_consumer 0.36.0, accesskit_consumer 0.38.0, accesskit_macos 0.26.3, accesskit_unix 0.21.1, accesskit_windows 0.32.1, block2 0.5.1, block2 0.6.2, brotli-decompressor 5.0.3, chrono 0.4.46, dispatch2 0.3.1, dispatch 0.2.0, djvu-bitmap 0.45.0, djvu-bzz 0.45.0, djvu-iff 0.45.0, djvu-iw44 0.45.0, djvu-jb2 0.45.0, djvu-pixmap 0.45.0, djvu-zp 0.45.0, docling-core 2.127.1, docling-onnx 2.127.1, docling-pdf 2.127.1, docling 2.127.1, dpi 0.1.2, ecolor 0.36.2, eframe 0.36.2, egui-wgpu 0.36.2, egui-winit 0.36.2, egui 0.36.2, emath 0.36.2, epaint 0.36.2, libm 0.2.16, objc-sys 0.3.5, objc2-app-kit 0.2.2, objc2-app-kit 0.3.2, objc2-core-foundation 0.3.2, objc2-core-graphics 0.3.2, objc2-core-services 0.3.2, objc2-encode 4.1.0, objc2-foundation 0.2.2, objc2-foundation 0.3.2, objc2-metal 0.3.2, objc2-quartz-core 0.3.2, objc2 0.5.3, objc2 0.6.5, profiling 1.0.18, type-map 0.5.1, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-registry 0.6.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.52.0, windows-sys 0.59.0, windows-sys 0.61.2, windows-targets 0.52.6, windows-threading 0.2.1, windows 0.62.2, windows_x86_64_gnu 0.52.6, windows_x86_64_msvc 0.52.6
 ================================================================================
 
 MIT License
@@ -6848,7 +6880,7 @@ DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: adler2 2.0.1, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-signal 0.2.15, async-task 4.8.0, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.7.0, concurrent-queue 2.5.0, displaydoc 0.2.7, dtoa 1.0.11, endi 1.1.1, event-listener-strategy 0.5.4, event-listener 5.4.2, fast-float2 0.2.4, fastrand 2.5.0, futures-lite 2.7.0, hashify 0.2.9, itoa 1.0.19, khronos-egl 6.0.0, lazy_static 1.5.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, mail-parser 0.11.9, minimal-lexical 0.2.1, monostate-impl 0.1.18, monostate 0.1.18, once_cell 1.21.4, ordered-stream 0.2.1, parking 2.2.1, paste 1.0.15, pastey 0.2.4, pin-project-lite 0.2.19, piper 0.2.5, polling 3.12.0, proc-macro-crate 3.5.0, proc-macro2 1.0.113, quote 1.0.47, rustc-hash 1.1.0, rustix 0.38.44, rustix 1.1.7, rustversion 1.0.23, serde 1.0.230, serde_core 1.0.230, serde_derive 1.0.230, serde_json 1.0.157, serde_repr 0.1.21, servo_arc 0.4.3, smol_str 0.2.2, syn 2.0.119, syn 3.0.12, thiserror-impl 1.0.69, thiserror-impl 2.0.27, thiserror 1.0.69, thiserror 2.0.27, typed-path 0.13.0, unicode-ident 1.0.27, x11-dl 2.21.0, zbus-lockstep-macros 0.5.2, zbus-lockstep 0.5.2, zmij 1.0.23, zvariant_utils 4.2.1
+Used by: adler2 2.0.1, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-signal 0.2.15, async-task 4.8.0, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.7.0, concurrent-queue 2.5.0, displaydoc 0.2.7, dtoa 1.0.11, endi 1.1.1, event-listener-strategy 0.5.4, event-listener 5.4.2, fast-float2 0.2.4, fastrand 2.5.0, futures-lite 2.7.0, hashify 0.2.9, itoa 1.0.19, khronos-egl 6.0.0, lazy_static 1.5.1, linux-raw-sys 0.12.1, linux-raw-sys 0.4.15, mail-parser 0.11.9, minimal-lexical 0.2.1, monostate-impl 0.1.18, monostate 0.1.18, once_cell 1.21.4, ordered-stream 0.2.1, parking 2.2.1, paste 1.0.15, pastey 0.2.4, pin-project-lite 0.2.19, piper 0.2.5, polling 3.12.0, proc-macro-crate 3.5.0, proc-macro2 1.0.113, quote 1.0.47, rustc-hash 1.1.0, rustix 0.38.44, rustix 1.1.7, rustversion 1.0.23, serde 1.0.230, serde_core 1.0.230, serde_derive 1.0.230, serde_json 1.0.157, serde_repr 0.1.21, servo_arc 0.5.0, smol_str 0.2.2, syn 2.0.119, syn 3.0.12, thiserror-impl 1.0.69, thiserror-impl 2.0.27, thiserror 1.0.69, thiserror 2.0.27, typed-path 0.13.0, unicode-ident 1.0.27, x11-dl 2.21.0, zbus-lockstep-macros 0.5.2, zbus-lockstep 0.5.2, zmij 1.0.23, zvariant_utils 4.2.1
 ================================================================================
 
 Permission is hereby granted, free of charge, to any
@@ -7082,7 +7114,7 @@ SOFTWARE.
 
 ================================================================================
 MIT License
-Used by: phf 0.13.1, phf_generator 0.13.1, phf_macros 0.13.1, phf_shared 0.13.1
+Used by: phf 0.13.1, phf 0.14.0, phf_generator 0.13.1, phf_generator 0.14.0, phf_macros 0.13.1, phf_macros 0.14.0, phf_shared 0.13.1, phf_shared 0.14.0
 ================================================================================
 
 The MIT License (MIT)
@@ -8179,7 +8211,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ================================================================================
 Mozilla Public License 2.0
-Used by: cssparser-macros 0.7.1, cssparser 0.37.0
+Used by: cssparser-macros 0.7.1, cssparser 0.38.0
 ================================================================================
 
 Mozilla Public License Version 2.0
@@ -8559,7 +8591,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ================================================================================
 Mozilla Public License 2.0
-Used by: selectors 0.38.0
+Used by: selectors 0.41.0
 ================================================================================
 
 Mozilla Public License Version 2.0

@@ -10,22 +10,22 @@
 # Nothing else reads this. The GitHub release, the Debian changelog and the
 # AppStream entry take commit subjects.
 
-version = "0.8.0"
+version = "0.9.0"
 
 [locales."de-de"]
 whats-new = """
+Die Vorschau zeigt jetzt Chinesisch, Japanisch, Koreanisch, Arabisch, Hebräisch, Hindi und weitere Schriften, sofern auf dem Computer eine passende Schriftart installiert ist.
+
+Dokumente liest jetzt docling.rs 2.127. ODT- und DOCX-Ausgaben enthalten nun Kopfzeile, Fußzeile und Kommentare. Ein DocLang-Archiv einer PDF-Datei enthält auch ihre leeren Seiten.
+
 Eine manipulierte XLS-, XLSB- oder ODS-Datei kann Duckling nicht mehr zum Absturz bringen oder den Arbeitsspeicher füllen.
-
-Dokumente liest jetzt docling.rs 2.94. Formeln aus Word-Dokumenten behalten Pfeile, Brüche, Klammern und die Ausrichtung mehrzeiliger Gleichungen in einer Schreibweise, die LaTeX-Programme lesen können. In Typst-Ausgaben werden Brüche ohne Klammern und eingerahmte Formeln jetzt richtig umgesetzt.
-
-Bilder in PDF-Dateien, die aus vielen schmalen Streifen bestehen, brauchen bei der Texterkennung deutlich weniger Zeit und Speicher.
 """
 
 [locales."en-us"]
 whats-new = """
+The preview now shows Chinese, Japanese, Korean, Arabic, Hebrew, Hindi and other scripts, where the computer has a font for them.
+
+Documents are now read by docling.rs 2.127. ODT and DOCX output now has the page header, the footer and the comments. A DocLang archive of a PDF includes its blank pages.
+
 A crafted XLS, XLSB or ODS file can no longer crash Duckling or fill its memory.
-
-Documents are now read by docling.rs 2.94. Formulas from Word documents keep their arrows, fractions, brackets and the alignment of multi-line equations in a form LaTeX programs can read. In Typst output, fractions written without braces and boxed formulas now come out correctly.
-
-Pictures in a PDF that are drawn as many thin strips take much less time and memory during text recognition.
 """
