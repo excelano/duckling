@@ -21,7 +21,8 @@ use std::thread;
 /// [`OutputFormat::sibling_input`] all speak it.
 pub use docling::InputFormat;
 use docling::{
-    ConversionStatus, DoclingDocument, DocumentConverter, PageProgress, Pipeline, SourceDocument,
+    ConversionStatus, DoclingDocument, DocumentConverter, Node, PageProgress, Pipeline,
+    SourceDocument,
 };
 
 /// Point docling.rs at the models a package installed beside the executable,
@@ -563,6 +564,11 @@ impl Engine {
 
         // What the reader read around, a skipped page among it, in its own words.
         let mut notes = problems;
+        match recordings(document.nodes()) {
+            0 => {}
+            1 => notes.push("Video or sound left out".to_owned()),
+            count => notes.push(format!("Video or sound left out ({count})")),
+        }
         let wanted = request.destination.target(&request.source, request.format);
         let target = match request.format {
             OutputFormat::Typst => available_typst_path(&wanted),
@@ -619,6 +625,10 @@ impl Engine {
                 // count, in waddle's own words.
                 let mut kinds: Vec<(String, usize)> = Vec::new();
                 for warning in &written.warnings {
+                    // `recordings` counts these for every output.
+                    if warning.reason == waddle_core::Reason::Recording {
+                        continue;
+                    }
                     let line = warning.to_string();
                     match kinds.iter_mut().find(|(l, _)| *l == line) {
                         Some((_, n)) => *n += 1,
@@ -745,6 +755,29 @@ impl Engine {
         }
         Ok(self.pipeline.as_mut().expect("just set"))
     }
+}
+
+/// How many videos and sounds the document plays. No output holds one.
+fn recordings(nodes: &[Node]) -> usize {
+    nodes
+        .iter()
+        .map(|node| match node {
+            Node::TrackItem {
+                audio,
+                video,
+                children,
+                ..
+            } => usize::from(audio.is_some() || video.is_some()) + recordings(children),
+            Node::Group { children, .. } | Node::PictureChildren(children) => recordings(children),
+            Node::Located { inner, .. }
+            | Node::Prov { inner, .. }
+            | Node::Track { inner, .. }
+            | Node::Furniture { inner, .. }
+            | Node::Commented { inner, .. }
+            | Node::DoclangOnly(inner) => recordings(std::slice::from_ref(inner)),
+            _ => 0,
+        })
+        .sum()
 }
 
 /// What a conversion produced: the file, its preview, and any files that

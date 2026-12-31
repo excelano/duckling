@@ -251,6 +251,95 @@ fn what_a_package_leaves_out_is_a_note() {
     std::fs::remove_dir_all(&out).unwrap();
 }
 
+/// No output holds a slide's recording, so every one says it was left out.
+#[test]
+fn a_recording_left_out_is_a_note_in_every_output() {
+    let out = fresh_dir("recording");
+    for (file, element) in [("clip.mp4", "videoFile"), ("clip.mp3", "audioFile")] {
+        for (recordings, note) in [
+            (0, None),
+            (1, Some("Video or sound left out")),
+            (2, Some("Video or sound left out (2)")),
+        ] {
+            let source = out.join("deck.pptx");
+            std::fs::write(&source, deck_playing(file, element, recordings)).unwrap();
+            for format in OutputFormat::ALL {
+                let outcome = convert(&source, format, &out).unwrap();
+                let found: Vec<&str> = outcome
+                    .notes
+                    .iter()
+                    .map(String::as_str)
+                    .filter(|n| n.contains("recording") || n.contains("Video or sound"))
+                    .collect();
+                assert_eq!(
+                    found,
+                    Vec::from_iter(note),
+                    "{file} x{recordings} to {format:?}"
+                );
+            }
+        }
+    }
+    std::fs::remove_dir_all(&out).unwrap();
+}
+
+/// A one-slide deck that plays `file` in `count` picture shapes. The reader
+/// records where a recording is and never opens it, so its bytes are filler.
+fn deck_playing(file: &str, element: &str, count: usize) -> Vec<u8> {
+    const NAMESPACES: &str = r#"xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships""#;
+    const RELATIONSHIP: &str =
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+    let relationships = |entries: &[(&str, &str, &str)]| {
+        let entries: String = entries
+            .iter()
+            .map(|(id, kind, target)| {
+                format!(
+                    r#"<Relationship Id="{id}" Type="{RELATIONSHIP}/{kind}" Target="{target}"/>"#
+                )
+            })
+            .collect();
+        format!(
+            r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{entries}</Relationships>"#
+        )
+    };
+    let shape = format!(
+        r#"<p:pic><p:nvPicPr><p:cNvPr id="2" name="clip"/><p:cNvPicPr/><p:nvPr><a:{element} r:link="rId1"/></p:nvPr></p:nvPicPr><p:blipFill><a:blip r:embed="rId2"/></p:blipFill><p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="900000" cy="900000"/></a:xfrm></p:spPr></p:pic>"#
+    );
+    let slide = format!(
+        "<p:sld {NAMESPACES}><p:cSld><p:spTree>{}</p:spTree></p:cSld></p:sld>",
+        shape.repeat(count)
+    );
+    let presentation = format!(
+        r#"<p:presentation {NAMESPACES}><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst><p:sldSz cx="9144000" cy="6858000"/></p:presentation>"#
+    );
+    let package_rels = relationships(&[("rId1", "officeDocument", "ppt/presentation.xml")]);
+    let deck_rels = relationships(&[("rId1", "slide", "slides/slide1.xml")]);
+    let recording = format!("../media/{file}");
+    let slide_rels = relationships(&[
+        ("rId1", element.trim_end_matches("File"), &recording),
+        ("rId2", "image", "../media/poster.png"),
+    ]);
+    let poster = std::fs::read(
+        Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("packaging/windows/assets/Square44x44Logo.targetsize-16.png"),
+    )
+    .unwrap();
+    let media = format!("ppt/media/{file}");
+    let parts: [(&str, &[u8]); 8] = [
+        (
+            "[Content_Types].xml",
+            br#"<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/></Types>"#,
+        ),
+        ("_rels/.rels", package_rels.as_bytes()),
+        ("ppt/presentation.xml", presentation.as_bytes()),
+        ("ppt/_rels/presentation.xml.rels", deck_rels.as_bytes()),
+        ("ppt/slides/slide1.xml", slide.as_bytes()),
+        ("ppt/slides/_rels/slide1.xml.rels", slide_rels.as_bytes()),
+        (&media, b"filler"),
+        ("ppt/media/poster.png", &poster),
+    ];
+    docling::dclx::zip_bytes(parts)
+}
+
 #[test]
 fn an_unreadable_extension_fails_rather_than_panics() {
     let out = fresh_dir("unknown");

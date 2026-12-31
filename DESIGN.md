@@ -187,6 +187,9 @@ model carries no styles, page geometry or fonts. The pictures go into the
 package rather than beside the file, because the document the engine holds
 already carries them. What the package cannot hold, waddle reports and
 Duckling shows as notes on the result, one line per kind with a count.
+A slide's video or sound is the exception: no output holds one, so Duckling
+counts the recordings in the document itself and the note is the same whatever
+the output.
 
 **One pipeline option reaches the window: the text layer when present.** Every
 other knob docling.rs offers stays where it is, because a window with a
