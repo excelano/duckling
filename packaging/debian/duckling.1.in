@@ -48,7 +48,13 @@ installed under
 so nothing is downloaded after installation and nothing is sent anywhere.
 The converter is docling.rs, the Rust port of IBM's Docling.
 .SH OPTIONS
-There are none.
+.TP
+.B \-h ", " \-\-help
+Print a summary and open no window.
+.TP
+.B \-V ", " \-\-version
+Print the version and open no window.
+.PP
 .B duckling
 is a window rather than a command\-line interface. For a command\-line
 converter over the same engine, see docling.rs's own

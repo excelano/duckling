@@ -20,6 +20,7 @@
 // somewhere to go.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod command_line;
 mod fallback_fonts;
 // The one exception to `deny(unsafe_code)` above, and the only module in this
 // application that writes `unsafe`. macOS is the only platform of the three
@@ -150,6 +151,7 @@ fn input_label(format: InputFormat) -> &'static str {
 }
 
 fn main() -> eframe::Result {
+    command_line::answer();
     // Before anything that could put a sentence in front of somebody, which
     // here includes the dialog at the bottom of this function: a window that
     // will not open has to say so in the language the desktop asked for.
@@ -174,7 +176,7 @@ fn main() -> eframe::Result {
         wgpu_options: wgpu_options(),
         ..Default::default()
     };
-    let paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    let paths: Vec<PathBuf> = command_line::documents().collect();
     // Before any thread exists; see the function's own comment.
     let models = duckling::locate_assets();
     // Before `eframe`, because macOS dispatches the documents that launched this
