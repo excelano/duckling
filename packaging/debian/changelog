@@ -1,3 +1,10 @@
+duckling (0.10.0) unstable; urgency=medium
+
+  * --help and --version answer on the command line
+  * Every output says when a slide's video or sound is left out
+
+ -- David M. Anderson <david.anderson@excelano.com>  Fri, 01 Jan 2027 00:43:02 -0600
+
 duckling (0.9.0) unstable; urgency=medium
 
   * Open With on the Mac offers Duckling for the documents it reads
