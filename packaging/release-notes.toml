@@ -10,22 +10,26 @@
 # Nothing else reads this. The GitHub release, the Debian changelog and the
 # AppStream entry take commit subjects.
 
-version = "0.9.0"
+version = "0.10.0"
 
 [locales."de-de"]
 whats-new = """
-Die Vorschau zeigt jetzt Chinesisch, Japanisch, Koreanisch, Arabisch, Hebräisch, Hindi und weitere Schriften, sofern auf dem Computer eine passende Schriftart installiert ist.
+Jede Ausgabe nennt jetzt Videos und Töne einer Folie, die nicht übernommen wurden.
 
-Dokumente liest jetzt docling.rs 2.127. ODT- und DOCX-Ausgaben enthalten nun Kopfzeile, Fußzeile und Kommentare. Ein DocLang-Archiv einer PDF-Datei enthält auch ihre leeren Seiten.
+Die Vorschau zeigt Chinesisch, Japanisch, Koreanisch, Arabisch, Hebräisch, Hindi und weitere Schriften, sofern auf dem Computer eine passende Schriftart installiert ist.
+
+Dokumente liest docling.rs 2.127. ODT- und DOCX-Ausgaben enthalten Kopfzeile, Fußzeile und Kommentare. Ein DocLang-Archiv einer PDF-Datei enthält auch ihre leeren Seiten. Formeln aus Word-Dokumenten behalten ihre Pfeile, Brüche, Klammern und die Ausrichtung mehrzeiliger Gleichungen.
 
 Eine manipulierte XLS-, XLSB- oder ODS-Datei kann Duckling nicht mehr zum Absturz bringen oder den Arbeitsspeicher füllen.
 """
 
 [locales."en-us"]
 whats-new = """
-The preview now shows Chinese, Japanese, Korean, Arabic, Hebrew, Hindi and other scripts, where the computer has a font for them.
+Every output now says when a slide's video or sound is left out.
 
-Documents are now read by docling.rs 2.127. ODT and DOCX output now has the page header, the footer and the comments. A DocLang archive of a PDF includes its blank pages.
+The preview shows Chinese, Japanese, Korean, Arabic, Hebrew, Hindi and other scripts, where the computer has a font for them.
+
+Documents are read by docling.rs 2.127. ODT and DOCX output has the page header, the footer and the comments. A DocLang archive of a PDF includes its blank pages. Formulas from Word documents keep their arrows, fractions, brackets and the alignment of multi-line equations.
 
 A crafted XLS, XLSB or ODS file can no longer crash Duckling or fill its memory.
 """
