@@ -227,6 +227,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "ar_archive_writer"
+version = "0.5.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
+dependencies = [
+ "object",
+]
+
+[[package]]
 name = "arboard"
 version = "3.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -655,9 +664,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "calamine"
-version = "0.39.0"
+version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9398389a38765d5f346e2c6fff6515d2b222b3d1578c1177bc2222e9e5f17710"
+checksum = "a863fe11fe52c6219fa87ebd17ed30b212fd8a2d5275ab20762595417a94bfc6"
 dependencies = [
  "atoi_simd",
  "byteorder",
@@ -745,9 +754,9 @@ dependencies = [
 
 [[package]]
 name = "cfb"
-version = "0.16.0"
+version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fef29b910ef2b9dbecc60168d1568d643c633b0518af970c17e83bd5f6e2c94f"
+checksum = "e248fafff4fe4ec504973c4f6789f29f1b5d5131f2999949abba8e661275d197"
 dependencies = [
  "fnv",
  "uuid",
@@ -1332,13 +1341,14 @@ dependencies = [
 
 [[package]]
 name = "docling"
-version = "2.127.1"
+version = "2.132.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0004438d4ad90b11182a1110b734deb1f4964e04955a85cd726b28e833171d69"
+checksum = "7a9caf025ed45bad2fc72c832fb25ed9f7e7830a024517922fff725b1c701c56"
 dependencies = [
  "aes",
  "base64 0.22.1",
  "calamine",
+ "cfb",
  "chardetng",
  "csv",
  "djvu-rs",
@@ -1364,6 +1374,7 @@ dependencies = [
  "sha1",
  "sha2 0.11.3",
  "snap",
+ "stacker",
  "unicode-normalization",
  "web_atoms",
  "zip",
@@ -1371,9 +1382,9 @@ dependencies = [
 
 [[package]]
 name = "docling-asr"
-version = "2.127.1"
+version = "2.132.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "70852e509342ff0931891b32c5a9218fc2ea43bbed001f622f1a4f0e9150fb79"
+checksum = "6656f0de0b7d1ea5f1264ae0fe5529fa77490b904ca8b2c3c1c6bb728875a509"
 dependencies = [
  "docling-core",
  "docling-onnx",
@@ -1384,9 +1395,9 @@ dependencies = [
 
 [[package]]
 name = "docling-core"
-version = "2.127.1"
+version = "2.132.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6001f7dc6989dfc07799c4c784d6a250c59f573d82c4f8b6c79dcbc105402543"
+checksum = "9340c5440237342f71d7ea6c07e74ef5344144923eb7d44b69f6296be7a08c67"
 dependencies = [
  "libc",
  "png 0.18.1",
@@ -1398,9 +1409,9 @@ dependencies = [
 
 [[package]]
 name = "docling-onnx"
-version = "2.127.1"
+version = "2.132.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65794b5dcc9fd2525f171b5037bab335d20d3e807422c1d5513783a2a4038eb9"
+checksum = "f512689192bab2538f1d97b1b8a55bbb5f3809752326fbedb754f19316cb5845"
 dependencies = [
  "docling-core",
  "libloading 0.8.9",
@@ -1409,9 +1420,9 @@ dependencies = [
 
 [[package]]
 name = "docling-pdf"
-version = "2.127.1"
+version = "2.132.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2690d201c5d89cf72afaa3401aeddaa1df32aa17427f11c126e31a727be650c6"
+checksum = "c901e23f972bb47734c60a425ac4dafaf130484bded9361247f523845d1b17a7"
 dependencies = [
  "ctutils",
  "docling-core",
@@ -3480,6 +3491,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "object"
+version = "0.39.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2e5a6c098c7a3b6547378093f5cc30bc54fd361ce711e05293a5cc589562739b"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3933,6 +3953,16 @@ name = "profiling"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
+
+[[package]]
+name = "psm"
+version = "0.1.32"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4dcd034599e63b970727f70d79e02d62390a4a84f7c6b827c27c46d5ac3fa622"
+dependencies = [
+ "ar_archive_writer",
+ "cc",
+]
 
 [[package]]
 name = "pulldown-cmark"
@@ -4748,6 +4778,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
+name = "stacker"
+version = "0.1.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "707f49d46706bacf8a2b00d51dace3f9de527c13eec3778f570c411f89e69967"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "psm",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5534,9 +5577,9 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "waddle-core"
-version = "0.9.0"
+version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "db97ff03418f7102aac35f6e4ab2f10056f5511baf4aead89577df0c57d8a9c0"
+checksum = "046517faefa10a875806403aac87f9859f687e92662228acc754f6f4d1e5f044"
 dependencies = [
  "docling-core",
  "resvg",

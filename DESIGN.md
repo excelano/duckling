@@ -27,8 +27,10 @@ reading order, no headings, no tables, nothing from a scanned page. The feature
 brings two C dependencies: ONNX Runtime, which `ort` fetches as a prebuilt
 static library at build time and links into the executable; and oniguruma,
 under the tokenizer docling-pdf carries for enrichment models this application
-never runs, which `onig_sys` compiles from C source. Pages render in pure
-Rust, so no PDF library ships in the package. The build needs a C compiler on
+never runs, which `onig_sys` compiles from C source. docling.rs itself adds one
+assembly file, `psm` under `stacker`, which keeps a deeply nested document from
+overflowing the stack and cannot be turned off. Pages render in pure Rust, so
+no PDF library ships in the package. The build needs a C compiler on
 every lane, and the executable links `libstdc++` beyond libc, libgcc and libm.
 
 **The models ship in the package.** The set is the one docling.rs resolves at
@@ -76,8 +78,8 @@ test before it fails a conversion.
 **On Windows, `+crt-static` cannot be used, and DLLs ship in the package.**
 The prebuilt ONNX Runtime is compiled against the dynamic CRT, so the Visual
 C++ runtime ships beside the executable, and the same dist makes DirectML a
-hard import. The C in this application is therefore ONNX Runtime and
-oniguruma, and on Windows DirectML as well; `packaging/windows/check-imports.ps1`
+hard import. The native code in this application is therefore ONNX Runtime,
+oniguruma and `psm`'s assembly, and on Windows DirectML as well; `packaging/windows/check-imports.ps1`
 refuses any other import that is not in-box. `packaging/windows/README.md`
 names the files and says why each one ships.
 
