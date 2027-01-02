@@ -1,3 +1,11 @@
+duckling (0.11.0) unstable; urgency=medium
+
+  * A queue of ODP files converts to PPTX
+  * Documents are read with docling 2.132, and slides keep their links and
+    formatting
+
+ -- David M. Anderson <david.anderson@excelano.com>  Fri, 01 Jan 2027 21:14:15 -0600
+
 duckling (0.10.0) unstable; urgency=medium
 
   * --help and --version answer on the command line
