@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: duckling\n"
 "Report-Msgid-Bugs-To: https://github.com/excelano/duckling/issues\n"
-"POT-Creation-Date: 2026-12-01 14:32-0600\n"
+"POT-Creation-Date: 2027-01-01 19:35-0600\n"
 "PO-Revision-Date: 2026-09-09 13:21-0500\n"
 "Last-Translator: David M. Anderson <david.anderson@excelano.com>\n"
 "Language-Team: German\n"
@@ -17,70 +17,70 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/main.rs:116
+#: src/main.rs:126
 msgid "DocLang"
 msgstr "DocLang"
 
-#: src/main.rs:117
+#: src/main.rs:127
 msgid "Markdown"
 msgstr "Markdown"
 
-#: src/main.rs:118
+#: src/main.rs:128
 msgid "JSON"
 msgstr "JSON"
 
-#: src/main.rs:119
+#: src/main.rs:129
 msgid "DocLang archive"
 msgstr "DocLang-Archiv"
 
-#: src/main.rs:120
+#: src/main.rs:130
 msgid "LaTeX"
 msgstr "LaTeX"
 
-#: src/main.rs:121
+#: src/main.rs:131
 msgid "Typst"
 msgstr "Typst"
 
-#: src/main.rs:122
+#: src/main.rs:132
 msgid "ODT"
 msgstr "ODT"
 
-#: src/main.rs:123 src/main.rs:137
+#: src/main.rs:133 src/main.rs:148
 msgid "ODS"
 msgstr "ODS"
 
-#: src/main.rs:124
+#: src/main.rs:134 src/main.rs:150
 msgid "ODP"
 msgstr "ODP"
 
-#: src/main.rs:125
+#: src/main.rs:135
 msgid "DOCX"
 msgstr "DOCX"
 
-#: src/main.rs:126 src/main.rs:136
+#: src/main.rs:136 src/main.rs:147
 msgid "XLSX"
 msgstr "XLSX"
 
-#: src/main.rs:138
+#: src/main.rs:137 src/main.rs:149
 msgid "PPTX"
 msgstr "PPTX"
 
-#: src/main.rs:181
+#: src/main.rs:200
 msgid ""
 "No models found beside the application; PDFs and images will not convert"
 msgstr ""
 "Keine Modelle neben der Anwendung gefunden; PDFs und Bilder werden nicht "
 "umgewandelt"
 
-#: src/main.rs:192
+#: src/main.rs:211
 msgid "Built without ONNX Runtime: PDFs and images will not convert"
 msgstr "Ohne ONNX Runtime gebaut: PDFs und Bilder werden nicht umgewandelt"
 
-#: src/main.rs:216
+#: src/main.rs:235
 msgid "Duckling could not start"
 msgstr "Duckling konnte nicht starten"
 
-#: src/main.rs:218
+#: src/main.rs:237
 msgid ""
 "The window could not be opened.\n"
 "\n"
@@ -98,7 +98,7 @@ msgstr ""
 "konnte. Duckling braucht keine bestimmte Grafikkarte, aber eine, mit der das "
 "System sprechen kann."
 
-#: src/main.rs:282
+#: src/main.rs:303
 msgid ""
 "{format} is offered only when every file is {input}; the format is back to "
 "{default}"
@@ -106,34 +106,34 @@ msgstr ""
 "{format} wird nur angeboten, wenn alle Dateien {input} sind; das Format "
 "steht wieder auf {default}"
 
-#: src/main.rs:310
+#: src/main.rs:331
 msgid "Nothing to add"
 msgstr "Nichts hinzuzufügen"
 
-#: src/main.rs:311
+#: src/main.rs:332
 msgid "Added {n}"
 msgstr "{n} hinzugefügt"
 
-#: src/main.rs:327
+#: src/main.rs:348
 msgid "Added {n}; skipped {k} docling.rs does not read"
 msgstr "{n} hinzugefügt; {k} übersprungen, die docling.rs nicht liest"
 
-#: src/main.rs:332
+#: src/main.rs:353
 msgid "Added {n}; skipped {k} docling.rs does not read ({extensions})"
 msgstr ""
 "{n} hinzugefügt; {k} übersprungen, die docling.rs nicht liest ({extensions})"
 
-#: src/main.rs:400
+#: src/main.rs:422
 msgid "Converting {count} to {format}"
 msgstr "{count} werden zu {format} umgewandelt"
 
-#: src/main.rs:404
+#: src/main.rs:426
 msgid "{n} left queued until their folder is allowed, or choose Into a folder"
 msgstr ""
 "{n} bleiben in der Warteschlange, bis ihr Ordner freigegeben ist, oder "
 "wählen Sie In einen Ordner"
 
-#: src/main.rs:408
+#: src/main.rs:430
 msgid ""
 "Converting {count} to {format}; {n} left queued until their folder is "
 "allowed, or choose Into a folder"
@@ -141,34 +141,34 @@ msgstr ""
 "{count} werden zu {format} umgewandelt; {n} bleiben in der Warteschlange, "
 "bis ihr Ordner freigegeben ist, oder wählen Sie In einen Ordner"
 
-#: src/main.rs:448
+#: src/main.rs:470
 msgid ""
 "Allow Duckling to write beside the files in {folder}: choose that folder"
 msgstr ""
 "Duckling erlauben, neben den Dateien in {folder} zu schreiben: diesen Ordner "
 "wählen"
 
-#: src/main.rs:482 src/main.rs:674
+#: src/main.rs:504 src/main.rs:697
 msgid "Wrote {file}"
 msgstr "{file} geschrieben"
 
-#: src/main.rs:490
+#: src/main.rs:513
 msgid "{file}: {reason}"
 msgstr "{file}: {reason}"
 
-#: src/main.rs:531
+#: src/main.rs:554
 msgid "Add files…"
 msgstr "Dateien hinzufügen …"
 
-#: src/main.rs:534
+#: src/main.rs:557
 msgid "Add folder…"
 msgstr "Ordner hinzufügen …"
 
-#: src/main.rs:538
+#: src/main.rs:561
 msgid "Convert to"
 msgstr "Umwandeln in"
 
-#: src/main.rs:554
+#: src/main.rs:577
 msgid ""
 "Seconds rather than minutes on a PDF that already has text in it, with no "
 "headings and no tables. A scan still goes through the models."
@@ -176,95 +176,95 @@ msgstr ""
 "Sekunden statt Minuten bei einem PDF, das bereits Text enthält, ohne "
 "Überschriften und ohne Tabellen. Ein Scan läuft weiter durch die Modelle."
 
-#: src/main.rs:555
+#: src/main.rs:578
 msgid "Text layer when present"
 msgstr "Textebene bevorzugen"
 
-#: src/main.rs:559
+#: src/main.rs:582
 msgid "Beside each file"
 msgstr "Neben jede Datei"
 
-#: src/main.rs:562
+#: src/main.rs:585
 msgid "Into a folder"
 msgstr "In einen Ordner"
 
-#: src/main.rs:572
+#: src/main.rs:595
 msgid "Choose another folder"
 msgstr "Einen anderen Ordner wählen"
 
-#: src/main.rs:584
+#: src/main.rs:607
 msgid "Convert"
 msgstr "Umwandeln"
 
-#: src/main.rs:593
+#: src/main.rs:616
 msgid "Clear finished"
 msgstr "Fertige entfernen"
 
-#: src/main.rs:612
+#: src/main.rs:635
 msgid "Use Add files to queue documents."
 msgstr "Mit „Dateien hinzufügen“ Dokumente in die Warteschlange stellen."
 
-#: src/main.rs:627
+#: src/main.rs:650
 msgid "File"
 msgstr "Datei"
 
-#: src/main.rs:628
+#: src/main.rs:651
 msgid "Read as"
 msgstr "Gelesen als"
 
-#: src/main.rs:629
+#: src/main.rs:652
 msgid "Status"
 msgstr "Status"
 
-#: src/main.rs:644
+#: src/main.rs:667
 msgid "Queued"
 msgstr "In Warteschlange"
 
-#: src/main.rs:655
+#: src/main.rs:678
 msgid "{done} of {total} pages"
 msgstr "{done} von {total} Seiten"
 
-#: src/main.rs:680
+#: src/main.rs:703
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: src/main.rs:708
+#: src/main.rs:731
 msgid "Select a file to see its result."
 msgstr "Eine Datei auswählen, um ihr Ergebnis zu sehen."
 
-#: src/main.rs:721
+#: src/main.rs:744
 msgid "Queued. Press Convert."
 msgstr "In der Warteschlange. Umwandeln drücken."
 
-#: src/main.rs:726
+#: src/main.rs:749
 msgid "Converting…"
 msgstr "Wird umgewandelt …"
 
-#: src/main.rs:743
+#: src/main.rs:766
 msgid "Open"
 msgstr "Öffnen"
 
-#: src/main.rs:746
+#: src/main.rs:769
 msgid "Could not open: {reason}"
 msgstr "Konnte nicht geöffnet werden: {reason}"
 
-#: src/main.rs:749
+#: src/main.rs:772
 msgid "Show in folder"
 msgstr "Im Ordner zeigen"
 
-#: src/main.rs:752
+#: src/main.rs:775
 msgid "Could not show: {reason}"
 msgstr "Konnte nicht gezeigt werden: {reason}"
 
-#: src/main.rs:757
+#: src/main.rs:780
 msgid "Converted with parts skipped"
 msgstr "Umgewandelt, Teile übersprungen"
 
-#: src/main.rs:767
+#: src/main.rs:790
 msgid "Preview shows the beginning; the file has the rest."
 msgstr "Die Vorschau zeigt den Anfang; die Datei hat den Rest."
 
-#: src/main.rs:811
+#: src/main.rs:845
 msgid ""
 "{queued} queued · {converting} converting · {done} done · {failed} failed"
 msgstr ""

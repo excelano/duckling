@@ -133,13 +133,16 @@ pub enum OutputFormat {
     /// Excel, the OOXML twin of [`OutputFormat::Ods`]. Offered for a queue of
     /// ODS.
     Xlsx,
+    /// PowerPoint, the OOXML twin of [`OutputFormat::Odp`]. Offered for a
+    /// queue of ODP.
+    Pptx,
 }
 
 impl OutputFormat {
     /// Every format, in the order the picker shows them: the ODF family
-    /// together, then the OOXML pair, so a sibling conversion appears beside
+    /// together, then the OOXML one, so a sibling conversion appears beside
     /// its own ecosystem rather than at the end.
-    pub const ALL: [OutputFormat; 11] = [
+    pub const ALL: [OutputFormat; 12] = [
         OutputFormat::Doclang,
         OutputFormat::Markdown,
         OutputFormat::Json,
@@ -151,6 +154,7 @@ impl OutputFormat {
         OutputFormat::Odp,
         OutputFormat::Docx,
         OutputFormat::Xlsx,
+        OutputFormat::Pptx,
     ];
 
     pub fn label(self) -> &'static str {
@@ -166,6 +170,7 @@ impl OutputFormat {
             OutputFormat::Odp => "ODP",
             OutputFormat::Docx => "DOCX",
             OutputFormat::Xlsx => "XLSX",
+            OutputFormat::Pptx => "PPTX",
         }
     }
 
@@ -182,6 +187,7 @@ impl OutputFormat {
             OutputFormat::Odp => "odp",
             OutputFormat::Docx => "docx",
             OutputFormat::Xlsx => "xlsx",
+            OutputFormat::Pptx => "pptx",
         }
     }
 
@@ -193,7 +199,8 @@ impl OutputFormat {
             | OutputFormat::Ods
             | OutputFormat::Odp
             | OutputFormat::Docx
-            | OutputFormat::Xlsx => {
+            | OutputFormat::Xlsx
+            | OutputFormat::Pptx => {
                 Some("The document as Markdown; the package holds it as written:")
             }
             OutputFormat::Doclang
@@ -222,8 +229,8 @@ impl OutputFormat {
             | OutputFormat::Docx => None,
             OutputFormat::Ods => Some(InputFormat::Xlsx),
             OutputFormat::Xlsx => Some(InputFormat::Ods),
-            // The slide leg is one-way: waddle writes ODP and no PPTX.
             OutputFormat::Odp => Some(InputFormat::Pptx),
+            OutputFormat::Pptx => Some(InputFormat::Odp),
         }
     }
 
@@ -611,13 +618,15 @@ impl Engine {
             | OutputFormat::Ods
             | OutputFormat::Odp
             | OutputFormat::Docx
-            | OutputFormat::Xlsx => {
+            | OutputFormat::Xlsx
+            | OutputFormat::Pptx => {
                 let written = match request.format {
                     OutputFormat::Odt => waddle_core::odt::write(&document),
                     OutputFormat::Ods => waddle_core::ods::write(&document),
                     OutputFormat::Odp => waddle_core::odp::write(&document),
                     OutputFormat::Docx => waddle_core::docx::write(&document),
                     OutputFormat::Xlsx => waddle_core::xlsx::write(&document),
+                    OutputFormat::Pptx => waddle_core::pptx::write(&document),
                     other => unreachable!("{other:?} is not a waddle target"),
                 }
                 .map_err(|e| e.to_string())?;
@@ -802,7 +811,8 @@ fn render(document: &DoclingDocument, format: OutputFormat) -> Rendered {
         | OutputFormat::Ods
         | OutputFormat::Odp
         | OutputFormat::Docx
-        | OutputFormat::Xlsx => {
+        | OutputFormat::Xlsx
+        | OutputFormat::Pptx => {
             unreachable!("DocLang, Typst and the office packages are rendered in Engine::convert")
         }
     };
@@ -850,15 +860,16 @@ mod tests {
     }
 
     #[test]
-    fn only_the_three_sibling_conversions_name_an_input() {
+    fn only_the_four_sibling_conversions_name_an_input() {
         assert_eq!(OutputFormat::Ods.sibling_input(), Some(InputFormat::Xlsx));
         assert_eq!(OutputFormat::Xlsx.sibling_input(), Some(InputFormat::Ods));
         assert_eq!(OutputFormat::Odp.sibling_input(), Some(InputFormat::Pptx));
+        assert_eq!(OutputFormat::Pptx.sibling_input(), Some(InputFormat::Odp));
         let named = OutputFormat::ALL
             .into_iter()
             .filter(|f| f.sibling_input().is_some())
             .count();
-        assert_eq!(named, 3, "only the siblings depend on the queue");
+        assert_eq!(named, 4, "only the siblings depend on the queue");
     }
 
     #[test]
@@ -936,6 +947,10 @@ mod tests {
         assert!(offered(&ods).contains(&OutputFormat::Xlsx));
         let pptx = [job(1, InputFormat::Pptx, JobState::Queued)];
         assert!(offered(&pptx).contains(&OutputFormat::Odp));
+        assert!(!offered(&pptx).contains(&OutputFormat::Pptx));
+        let odp = [job(1, InputFormat::Odp, JobState::Queued)];
+        assert!(offered(&odp).contains(&OutputFormat::Pptx));
+        assert!(!offered(&odp).contains(&OutputFormat::Odp));
         let mixed = [
             job(1, InputFormat::Xlsx, JobState::Queued),
             job(2, InputFormat::Pdf, JobState::Queued),
@@ -947,7 +962,7 @@ mod tests {
     fn every_format_is_in_all_and_owns_its_extension() {
         // `App::format_of` maps a finished file back by extension, so a
         // collision would give a row the wrong preview note.
-        assert_eq!(OutputFormat::ALL.len(), 11);
+        assert_eq!(OutputFormat::ALL.len(), 12);
         for (i, a) in OutputFormat::ALL.iter().enumerate() {
             for b in &OutputFormat::ALL[i + 1..] {
                 assert_ne!(a.extension(), b.extension(), "{a:?} and {b:?} collide");
@@ -962,6 +977,7 @@ mod tests {
             (OutputFormat::Ods, "/a/b/report.ods"),
             (OutputFormat::Odp, "/a/b/report.odp"),
             (OutputFormat::Xlsx, "/a/b/report.xlsx"),
+            (OutputFormat::Pptx, "/a/b/report.pptx"),
         ] {
             let target = Destination::BesideSource.target(Path::new("/a/b/report.pdf"), format);
             assert_eq!(target, PathBuf::from(name));

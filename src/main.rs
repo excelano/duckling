@@ -134,11 +134,12 @@ fn format_label(format: OutputFormat) -> &'static str {
         OutputFormat::Odp => t("ODP"),
         OutputFormat::Docx => t("DOCX"),
         OutputFormat::Xlsx => t("XLSX"),
+        OutputFormat::Pptx => t("PPTX"),
     }
 }
 
 /// What an input format is called in a sentence, for the one sentence that
-/// names one. Only the three a sibling conversion asks for have a name here;
+/// names one. Only the four a sibling conversion asks for have a name here;
 /// anything else falls back to docling.rs's own identifier, which is what the
 /// queue's own column already shows.
 fn input_label(format: InputFormat) -> &'static str {
@@ -146,6 +147,7 @@ fn input_label(format: InputFormat) -> &'static str {
         InputFormat::Xlsx => t("XLSX"),
         InputFormat::Ods => t("ODS"),
         InputFormat::Pptx => t("PPTX"),
+        InputFormat::Odp => t("ODP"),
         other => other.as_str(),
     }
 }

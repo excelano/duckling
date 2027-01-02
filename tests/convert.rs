@@ -128,7 +128,7 @@ fn docx_to_doclang_writes_the_markup_bare() {
 
 /// The sibling conversions: a spreadsheet into the other ecosystem's
 /// spreadsheet, a deck into the other ecosystem's deck. Part names are
-/// waddle's own, from the writers in `waddle-core/src/{ods,odp,xlsx}`.
+/// waddle's own, from the writers in `waddle-core/src/{ods,odp,xlsx,pptx}`.
 ///
 /// These draw on `packaging/demo/documents`, which is in the tree, so they
 /// run wherever the models do rather than only where the corpus is.
@@ -166,7 +166,32 @@ fn a_spreadsheet_and_a_deck_convert_into_their_siblings() {
     }
 }
 
-/// The third leg, ODS to XLSX, which the demo set has no source for. The
+/// The demo set has no ODP either, so the deck goes there and back.
+#[test]
+fn an_opendocument_presentation_converts_to_pptx() {
+    let out = fresh_dir("pptx");
+    let source = Path::new("packaging/demo/documents/orientation-deck.pptx");
+    let odp = convert(source, OutputFormat::Odp, &out).unwrap();
+    let pptx = convert(&odp.output, OutputFormat::Pptx, &out).unwrap();
+    assert_eq!(pptx.output, out.join("orientation-deck.pptx"));
+    let names = zip_names(&std::fs::read(&pptx.output).unwrap());
+    for want in ["[Content_Types].xml", "ppt/presentation.xml"] {
+        assert!(names.iter().any(|n| n == want), "no {want}");
+    }
+    let slides = |names: &[String]| {
+        let slides = names.iter().filter(|n| n.starts_with("ppt/slides/slide"));
+        slides.count()
+    };
+    let original = zip_names(&std::fs::read(source).unwrap());
+    assert_eq!(slides(&names), slides(&original));
+    let again = convert(&pptx.output, OutputFormat::Markdown, &out).unwrap();
+    for line in pptx.preview.lines().filter(|l| l.starts_with("# ")) {
+        assert!(again.preview.contains(line), "{line} in {}", again.preview);
+    }
+    std::fs::remove_dir_all(&out).unwrap();
+}
+
+/// ODS to XLSX, which the demo set has no source for. The
 /// fixture is under `odf/`, not a directory of its own.
 #[test]
 fn an_opendocument_spreadsheet_converts_to_xlsx() {

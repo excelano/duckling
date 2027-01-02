@@ -37,7 +37,7 @@
 # send a submission the store would refuse.
 
 apple-review-notes = """
-Duckling converts documents. It reads Word, PowerPoint and Excel files, PDFs, HTML, EPUB, RTF, OpenDocument, Apple Pages, Numbers and Keynote and some forty formats in all, and writes DocLang, Markdown, docling JSON, LaTeX, ODT, ODS, ODP, DOCX or XLSX. No account, no sign-in, no test credentials, and no network connection of any kind are needed to test it.
+Duckling converts documents. It reads Word, PowerPoint and Excel files, PDFs, HTML, EPUB, RTF, OpenDocument, Apple Pages, Numbers and Keynote and some forty formats in all, and writes DocLang, Markdown, docling JSON, LaTeX, ODT, ODS, ODP, DOCX, XLSX or PPTX. No account, no sign-in, no test credentials, and no network connection of any kind are needed to test it.
 
 There is nothing a tester must be handed before the window does anything. Duckling claims no file type and opens with an empty queue: use Add files to choose any Word file or PDF you already have, pick an output format, and convert. If you would rather have ours, the twelve documents the screenshots were taken from are at https://github.com/excelano/duckling/tree/v0.2.0/packaging/demo/documents — invented for the purpose, MIT licensed like the rest of the repository, and between them they exercise every format claimed above.
 
@@ -71,7 +71,7 @@ Textdokumente, Foliensätze und Arbeitsmappen: DOCX, PPTX und XLSX, ihre ältere
 
 WAS HERAUSKOMMT
 
-DocLang, die offene Dokumentauszeichnung für Sprachmodelle, fertig zum Öffnen in Segler, bloß oder als Archiv, das ein Seitenbild je Seite und jedes Bild mitführt. Markdown, mit Überschriften, Listen und Tabellen. Doclings JSON, das alles behält, was docling.rs gefunden hat. Oder LaTeX. Oder ein Office-Dokument (ODT, ODS, ODP, DOCX oder XLSX), schlicht und gut gegliedert, mit den Bildern in der Datei; was dieses Format nicht halten kann, steht am Ergebnis, statt still wegzufallen.
+DocLang, die offene Dokumentauszeichnung für Sprachmodelle, fertig zum Öffnen in Segler, bloß oder als Archiv, das ein Seitenbild je Seite und jedes Bild mitführt. Markdown, mit Überschriften, Listen und Tabellen. Doclings JSON, das alles behält, was docling.rs gefunden hat. Oder LaTeX. Oder ein Office-Dokument (ODT, ODS, ODP, DOCX, XLSX oder PPTX), schlicht und gut gegliedert, mit den Bildern in der Datei; was dieses Format nicht halten kann, steht am Ergebnis, statt still wegzufallen.
 
 WIE ES ARBEITET
 
@@ -99,15 +99,15 @@ keywords = "Markdown,umwandeln,PDF,DOCX,PPTX,ODT,ODS,ODP,XLSX,OCR,EPUB,DocLang,J
 [locales."de-de".microsoft]
 name = "Duckling"
 short-description = """
-Duckling wandelt Dokumente in einfachen, strukturierten Text für Sprachmodelle und Suchindizes um: DocLang, Markdown, docling-JSON, LaTeX, ODT, ODS, ODP, DOCX oder XLSX. Hinein: Word, PowerPoint, Excel, PDF, HTML, EPUB, OpenDocument, E-Mail und vierzig weitere Formate.
+Duckling wandelt Dokumente in einfachen, strukturierten Text für Sprachmodelle und Suchindizes um: DocLang, Markdown, docling-JSON, LaTeX, ODT, ODS, ODP, DOCX, XLSX oder PPTX. Hinein: Word, PowerPoint, Excel, PDF, HTML, EPUB, OpenDocument, E-Mail und vierzig weitere Formate.
 
 Gescannte Seiten lesen mitgelieferte OCR-Modelle: Duckling arbeitet offline, nichts verlässt Ihren Rechner. Sie sind der größte Teil des Downloads.
 
 Gelesen wird mit docling.rs, der Rust-Portierung von IBMs Docling.
 """
 features = [
-  "Schreibt DocLang, Markdown, docling-JSON, ein DocLang-Archiv oder LaTeX. Oder ODT, ODS, ODP, DOCX und XLSX, ein schlichtes Office-Dokument mit den Bildern in der Datei.",
-  "Wandelt eine Tabelle oder eine Präsentation in das jeweils andere Format um: XLSX zu ODS, ODS zu XLSX, PPTX zu ODP; angeboten, wenn jede Datei in der Warteschlange von dieser Art ist.",
+  "Schreibt DocLang, Markdown, docling-JSON, ein DocLang-Archiv oder LaTeX. Oder ODT, ODS, ODP, DOCX, XLSX und PPTX, ein schlichtes Office-Dokument mit den Bildern in der Datei.",
+  "Wandelt eine Tabelle oder eine Präsentation in das jeweils andere Format um: XLSX zu ODS, ODS zu XLSX, PPTX zu ODP, ODP zu PPTX; angeboten, wenn jede Datei in der Warteschlange von dieser Art ist.",
   "Textebene bevorzugen: Sekunden statt Minuten bei einem PDF, das bereits Text enthält, ohne die Überschriften und Tabellen der Modelle. Ein Scan läuft weiter durch sie.",
   "Wandelt stapelweise um: Dateien oder einen ganzen Ordner hineinziehen, einmal wählen, Umwandeln drücken.",
   "Gescannte PDFs und Bilder lesen Modelle für Layout, Tabellenstruktur und OCR, die mit der Anwendung geliefert werden. Nach der Installation ist nichts nachzuladen.",
@@ -139,7 +139,7 @@ Text documents, slide decks and workbooks: DOCX, PPTX and XLSX, their older DOC,
 
 WHAT COMES OUT
 
-DocLang, the open document markup for language models, ready to open in Segler, bare or as an archive that carries a page image per page and every picture. Markdown, with headings, lists and tables. Docling's JSON, which keeps everything the converter found. Or LaTeX. Or an office document - ODT, ODS, ODP, DOCX or XLSX - plain and well structured, with the pictures inside the file; what that format cannot hold is listed on the result rather than dropped in silence.
+DocLang, the open document markup for language models, ready to open in Segler, bare or as an archive that carries a page image per page and every picture. Markdown, with headings, lists and tables. Docling's JSON, which keeps everything the converter found. Or LaTeX. Or an office document - ODT, ODS, ODP, DOCX, XLSX or PPTX - plain and well structured, with the pictures inside the file; what that format cannot hold is listed on the result rather than dropped in silence.
 
 HOW IT WORKS
 
@@ -167,15 +167,15 @@ keywords = "markdown,convert,pdf,docx,pptx,xlsx,odt,ocr,epub,doclang,json,latex"
 [locales."en-us".microsoft]
 name = "Duckling"
 short-description = """
-Duckling converts documents into the plain, structured text that language models and search indexes want: DocLang, Markdown, docling JSON, a DocLang archive, LaTeX, ODT, ODS, ODP, DOCX or XLSX. In go Word, PowerPoint, Excel, PDF, HTML, EPUB, RTF, OpenDocument, email and forty more.
+Duckling converts documents into the plain, structured text that language models and search indexes want: DocLang, Markdown, docling JSON, a DocLang archive, LaTeX, ODT, ODS, ODP, DOCX, XLSX or PPTX. In go Word, PowerPoint, Excel, PDF, HTML, EPUB, RTF, OpenDocument, email and forty more.
 
 Scanned pages are read by OCR models that ship inside the app, so it works offline and nothing leaves your machine. They are most of the download.
 
 The converter is docling.rs, the Rust port of IBM's Docling.
 """
 features = [
-  "Writes DocLang, Markdown, docling JSON, a DocLang archive, or LaTeX. Or ODT, ODS, ODP, DOCX and XLSX, a plain office document with the pictures inside it.",
-  "Converts a spreadsheet or a deck into the other ecosystem: XLSX to ODS, ODS to XLSX, PPTX to ODP, offered when every file in the queue is that kind.",
+  "Writes DocLang, Markdown, docling JSON, a DocLang archive, or LaTeX. Or ODT, ODS, ODP, DOCX, XLSX and PPTX, a plain office document with the pictures inside it.",
+  "Converts a spreadsheet or a deck into the other ecosystem: XLSX to ODS, ODS to XLSX, PPTX to ODP, ODP to PPTX, offered when every file in the queue is that kind.",
   "Text layer when present: seconds rather than minutes on a PDF that already has text in it, without the headings and tables the models find. A scan still goes through them.",
   "Converts in batches: add files or a whole folder, choose once, press Convert.",
   "Scanned PDFs and images read by layout, table-structure and OCR models that ship inside the app. Nothing to download after installing.",
