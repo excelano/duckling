@@ -10,10 +10,12 @@
 # Nothing else reads this. The GitHub release, the Debian changelog and the
 # AppStream entry take commit subjects.
 
-version = "0.10.1"
+version = "0.11.0"
 
 [locales."de-de"]
 whats-new = """
+OpenDocument-Präsentationen lassen sich in PowerPoint umwandeln: PPTX wird angeboten, wenn jede Datei in der Warteschlange eine ODP-Datei ist.
+
 Links sowie fetter und kursiver Text auf PowerPoint-Folien bleiben erhalten.
 
 In ODT- und DOCX-Ausgaben führen Links auf einen Listeneintrag oder eine Tabellenzelle dorthin.
@@ -23,6 +25,8 @@ Dokumente liest docling.rs 2.132.
 
 [locales."en-us"]
 whats-new = """
+OpenDocument presentations convert to PowerPoint: PPTX is offered when every file in the queue is an ODP.
+
 Links, bold and italic text on PowerPoint slides are kept.
 
 In ODT and DOCX output, links to a list item or a table cell lead there.
