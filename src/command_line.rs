@@ -107,7 +107,7 @@ fn is_option(argument: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{VERSION, answer_to};
+    use super::{answer_to, VERSION};
 
     fn asked(arguments: &[&str]) -> Option<(String, bool)> {
         answer_to(arguments.iter().map(std::ffi::OsString::from))
